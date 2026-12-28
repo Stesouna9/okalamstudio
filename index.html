@@ -315,6 +315,19 @@ footer{border-top:1px solid var(--border2);padding:56px 48px;position:relative;z
 /* accueil : pas de bulle Discord, « Studio » sobre */
 #ok-disc-pill{display:none !important;}
 .hero-title .l2{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:rgba(255,255,255,.5);font-weight:700;}
+
+/* ── RICOCHET À LA UNE ── */
+.rcx{position:relative;z-index:1;max-width:1180px;margin:0 auto 70px;padding:0 24px;}
+.rcx-card{position:relative;display:flex;align-items:flex-end;justify-content:center;min-height:620px;border-radius:30px;overflow:hidden;text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 90px rgba(0,0,0,.55);transition:transform .3s,opacity .8s;}
+.rcx-card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.rcx-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,11,34,.05) 30%,rgba(14,11,34,.92) 78%);}
+.rcx-body{position:relative;text-align:center;padding:0 24px 40px;max-width:720px;}
+.rcx-body img{width:min(560px,80vw);height:auto;display:block;margin:10px auto 14px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.6));}
+.rcx-kicker{display:inline-block;background:#FFD166;color:#241A00;font-family:'Space Mono',monospace;font-weight:700;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;padding:7px 14px;border-radius:40px;}
+.rcx-body p{color:#E6E2FA;line-height:1.6;margin-bottom:18px;}
+.rcx-cta{display:inline-block;background:#FF8A3D;color:#1B0C00;font-family:'Syne',sans-serif;font-weight:800;border-radius:40px;padding:13px 26px;}
+.rcx-card:hover{transform:translateY(-4px);}
+@media(max-width:640px){.rcx{padding:0 14px;}.rcx-card{min-height:560px;border-radius:22px;}}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any"/>
 <link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -384,11 +397,26 @@ footer{border-top:1px solid var(--border2);padding:56px 48px;position:relative;z
       <a href="vicebreak.html" class="hf-phone hf-c"><img src="imgs/vicebreak_1_web.jpg" alt=""/></a>
     </div>
     <div class="hero-apps">
+        <a href="ricochet.html" class="hero-app"><img src="ricochet-media/icone.png" alt=""/><span>Ricochet</span><small class="soon" data-i18n="home_rc_pill">Bientôt</small></a>
         <a href="vicebreak.html" class="hero-app"><img src="imgs/vicebreak_icon.png" alt=""/><span>Vice Break</span><small class="soon" data-i18n="home_hero_pill_vb">iOS 12 nov. · Android dispo</small></a>
         <a href="voteday.html" class="hero-app"><img src="imgs/voteday_icon.png" alt=""/><span>VoteDay</span><small data-i18n="home_hero_pill_live">Disponible</small></a>
         <a href="kotoba.html" class="hero-app"><img src="imgs/kotoba_icon.png" alt=""/><span>Kotoba</span><small class="new" data-i18n="home_new">Nouveau · 2.0</small></a>
       </div>
   </div>
+</section>
+
+<!-- RICOCHET À LA UNE -->
+<section class="rcx" id="ricochet">
+  <a class="rcx-card reveal" href="ricochet.html">
+    <video autoplay muted loop playsinline preload="metadata" poster="ricochet-media/boucle.jpg"><source src="ricochet-media/boucle.mp4" type="video/mp4"/></video>
+    <div class="rcx-shade"></div>
+    <div class="rcx-body">
+      <div class="rcx-kicker" data-i18n="home_rc_kicker">Le nouveau jeu du studio · Bientôt</div>
+      <img src="ricochet-media/logo.webp" alt="RICOCHET"/>
+      <p data-i18n="home_rc_desc">Le jeu de chars où tes obus rebondissent : 22 mondes, des boss géants, jusqu'à 4 sur le même écran et 10 en réseau. Mac, Windows et Linux.</p>
+      <span class="rcx-cta" data-i18n="home_rc_cta">Découvrir RICOCHET →</span>
+    </div>
+  </a>
 </section>
 
 <!-- CHIFFRES -->
@@ -594,7 +622,7 @@ footer{border-top:1px solid var(--border2);padding:56px 48px;position:relative;z
   </div>
 </footer>
 
-<script src="shared-i18n.js?v=20261102"></script>
+<script src="shared-i18n.js?v=20261228"></script>
 <script>
 // ── TRANSLATIONS ─────────────────────────────────────────────────
 const T={
