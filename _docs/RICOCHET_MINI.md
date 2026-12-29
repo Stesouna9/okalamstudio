@@ -8,6 +8,6 @@ Demande de Gabriel (29/12/2026) : un mini-jeu de chars façon Tanks de Wii Play,
 - `o` = mine au sol, propre au mini-jeu (le jeu ne la connaît pas encore) : seul le joueur la déclenche, mèche 1 s, souffle 1,35, un obus la fait sauter.
 - Règles : 3 vies, +1 à chaque palier de 10 missions (9 au plus), reprise au début de la dizaine.
 - Commandes : clavier/souris ; téléphone = joystick gauche (avancer), joystick droit (viser, relâcher = tir, toucher = tir sur le plus proche), bouton mine ; manette (menus compris).
-- Musique : ricochet-media/musique.mp3, créée dans Gemini (Lyria), en boucle.
+- Musique : ricochet-media/musique.mp3, « The Sovereign Gate » (Gemini/Lyria) : intro 15,9 s puis boucle de 144 s (points BOUCLE dans ricochet-mini-son.js).
 - Chiffres des chars repris de `Assets/Scripts/Sim.cs` (vitesse, recharge, rebonds, mines, PV).
 - Vérification : un robot (ricochet-mini-robot.js) joue chaque mission dans node ; les 100 sont gagnables avec les mines.

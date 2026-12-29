@@ -1,7 +1,8 @@
 // RICOCHET mini : bruitages et fanfares fabriqués sur place, musique en boucle. Effets et musique se coupent à part.
 (function(root){
 'use strict';
-const MORCEAU='ricochet-media/musique.mp3', VOL_MUS=.3;
+// « The Sovereign Gate » (Gemini) : l'intro passe une fois, puis 66 mesures à 110 bpm tournent sans raccord
+const MORCEAU='ricochet-media/musique.mp3', BOUCLE=[15.881995,159.881973], VOL_MUS=.3;
 let ac=null, sortie=null, volMus=null, bruit=null, dernier={}, tampon=null, source=null, demande=false, niveau=1;
 const lire=k=>{ try{ return localStorage.getItem(k); }catch(e){ return null; } };
 const ecrire=(k,v)=>{ try{ localStorage.setItem(k,v); }catch(e){} };
@@ -72,8 +73,6 @@ function jouer(nom){
   const t=performance.now(); if(t-(dernier[nom]||0)<45) return; dernier[nom]=t;
   SONS[nom]();
 }
-// boucle sans blanc : on saute le silence que laisse l'encodage au début et à la fin
-function bornes(b){ const d=b.getChannelData(0), s=.004; let i=0, j=d.length-1; while(i<j&&Math.abs(d[i])<s) i++; while(j>i&&Math.abs(d[j])<s) j--; return [i/b.sampleRate,(j+1)/b.sampleRate]; }
 function musique(){
   if(sansMusique()||source||!ac) return;
   if(!tampon){
@@ -83,8 +82,8 @@ function musique(){
       .then(a=>a&&new Promise((ok,ko)=>ac.decodeAudioData(a,ok,ko))).then(b=>{ if(b){ tampon=b; musique(); } }).catch(e=>{ if(e instanceof TypeError) demande=false; });
     return;
   }
-  const [a,z]=bornes(tampon); source=ac.createBufferSource(); source.buffer=tampon; source.loop=true; source.loopStart=a; source.loopEnd=z;
-  source.connect(volMus); source.start(0,a);
+  source=ac.createBufferSource(); source.buffer=tampon; source.loop=true; source.loopStart=BOUCLE[0]; source.loopEnd=BOUCLE[1];
+  source.connect(volMus); source.start();
 }
 function taire(){ if(source){ source.stop(); source.disconnect(); source=null; } }
 root.RicochetSon={jouer,muet,sansMusique,
