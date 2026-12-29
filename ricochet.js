@@ -90,22 +90,32 @@ if(section) section.addEventListener('focusin',e=>{ const b=e.target.closest('.r
   const x=(new DOMMatrixReadOnly(getComputedStyle(g).transform)).m41-(r.left-(innerWidth-r.width)/2); g.style.transform='translate3d('+Math.min(0,Math.max(innerWidth-g.scrollWidth,x)).toFixed(1)+'px,0,0)'; });
 addEventListener('scroll',prevoir,{passive:true}); addEventListener('resize',prevoir); prevoir();
 
-/* ── la bande-annonce, en plein écran ── */
-const cine=$('#rc-cine'), film=cine.querySelector('video');
+/* ── la bande-annonce : YouTube, chargé seulement au clic (rien n'est envoyé à Google avant) ── */
+const FILMS={fr:'GNIaQD9WyV0',en:'zxuHCO4Ygq0'};
 let langue='fr';
 const vf=()=>langue==='fr'?'fr':'en';
-$$('[data-film]').forEach(b=>b.addEventListener('click',()=>{
-  videos.forEach(v=>v.pause());
-  film.poster='ricochet-media/affiche.jpg'; film.src='ricochet-media/trailer_'+vf()+'.mp4';
-  cine.showModal(); film.play().catch(()=>{});
+const salle=$('#bande-annonce'), affiche=salle.querySelector('.rc-affiche');
+function projeter(){
+  let f=salle.querySelector('iframe');
+  if(!f){
+    f=document.createElement('iframe');
+    f.className='rc-film'; f.title='SUPER RICOCHET'; f.dataset.vo=vf();
+    f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen=true;
+    f.referrerPolicy='strict-origin-when-cross-origin';
+    f.src='https://www.youtube-nocookie.com/embed/'+FILMS[vf()]+'?autoplay=1&rel=0&playsinline=1&hl='+langue;
+    affiche.hidden=true; salle.append(f);
+  }
+  f.focus({preventScroll:true});
+}
+affiche.addEventListener('click',projeter);
+$$('.rc-btns [data-film]').forEach(b=>b.addEventListener('click',()=>{
+  projeter(); salle.scrollIntoView({behavior:doux?'auto':'smooth',block:'center'});
 }));
 const zoom=$('#rc-zoom');
 $$('.rc-img').forEach(b=>b.addEventListener('click',()=>{ zoom.querySelector('img').src='ricochet-media/'+b.dataset.n+'.webp'; zoom.showModal(); }));
-for(const d of [cine,zoom]){
-  d.querySelector('.rc-fermer').addEventListener('click',()=>d.close());
-  d.addEventListener('click',e=>{ if(e.target===d) d.close(); });
-  d.addEventListener('close',()=>{ if(d===cine){ film.pause(); film.removeAttribute('src'); film.load(); } videos.forEach(v=>{ vo.unobserve(v); vo.observe(v); }); });
-}
+zoom.querySelector('.rc-fermer').addEventListener('click',()=>zoom.close());
+zoom.addEventListener('click',e=>{ if(e.target===zoom) zoom.close(); });
+zoom.addEventListener('close',()=>{ videos.forEach(v=>{ vo.unobserve(v); vo.observe(v); }); });
 
 /* ── le mini-jeu en vitrine : le robot joue tout seul ── */
 (function vitrine(){
@@ -163,6 +173,8 @@ for(const d of [cine,zoom]){
 /* ── la langue : la bande-annonce en français ou en anglais, les trois mots redécoupés ── */
 document.addEventListener('okalam:lang',e=>{
   langue=e.detail||'fr';
+  const f=salle.querySelector('iframe');
+  if(f&&f.dataset.vo!==vf()){ f.remove(); affiche.hidden=false; }
   decouper();
 });
 })();
