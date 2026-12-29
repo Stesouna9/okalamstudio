@@ -153,6 +153,7 @@ function RicochetVue(canvas){
       else if(e.type==='mort'){ flashs.push({x:e.x,y:e.y,t:0,vie:.25,r:1.5}); eclats(e.x,e.y,30,e.couleur,6,.2,.9); eclats(e.x,e.y,18,'#FFB23F',5,.14,.5); fumee(e.x,e.y,16,.45); anneaux.push({x:e.x,y:e.y,t:0,vie:.4,r:1.6,c:'#fff'}); brulure(e.x,e.y,.7); croix(e.x,e.y,e.couleur); secousse=Math.max(secousse,.4); }
       else if(e.type==='bouclier'||e.type==='touche'){ anneaux.push({x:e.x,y:e.y,t:0,vie:.35,r:1.2,c:'#8FE8FF'}); eclats(e.x,e.y,14,'#fff',5,.1,.35); secousse=Math.max(secousse,.2); }
       else if(e.type==='mine'){ anneaux.push({x:e.x,y:e.y,t:0,vie:.25,r:.6,c:'#FFD166'}); }
+      else if(e.type==='alerte'){ anneaux.push({x:e.x,y:e.y,t:0,vie:.35,r:1,c:'#FF5A3D'}); }
       else if(e.type==='bonus'){ anneaux.push({x:e.x,y:e.y,t:0,vie:.6,r:1.4,c:'#FFD166'}); parts.push({x:e.x,y:e.y-.4,vx:0,vy:-.8,t:0,vie:1.3,texte:e.b,s:.6,c:'#fff'}); }
     }
   }
@@ -193,12 +194,26 @@ function RicochetVue(canvas){
   function mines(g){
     for(const m of g.mines){
       if(m.tonneau) continue;
+      if(m.sol){ mineSol(m); continue; }
       const vite=m.alerte?18:4, allume=Math.sin(temps*vite)>0;
       cx.fillStyle='rgba(0,0,0,.25)'; cx.beginPath(); cx.arc(m.x*T+T*.05,m.y*T+T*.08,T*.3,0,7); cx.fill();
       cx.fillStyle='#2B2730'; cx.beginPath(); cx.arc(m.x*T,m.y*T,T*.3,0,7); cx.fill();
       cx.fillStyle=m.alerte&&allume?'#FF5A3D':'#F6C945'; cx.beginPath(); cx.arc(m.x*T,m.y*T,T*.21,0,7); cx.fill();
       cx.fillStyle=allume?'#FF2A2A':'#7A1010'; cx.beginPath(); cx.arc(m.x*T,m.y*T,T*.08,0,7); cx.fill();
     }
+  }
+  // mine du terrain : verte, à picots, petit feu rouge ; déclenchée, elle clignote et montre la zone de souffle
+  function mineSol(m){
+    const x=m.x*T, y=m.y*T, arme=m.alerte, feu=arme?Math.sin(temps*26)>0:Math.sin(temps*2.4+m.x*3+m.y*5)>.55;
+    const rond=(r,c,dx,dy)=>{ cx.fillStyle=c; cx.beginPath(); cx.arc(x+(dx||0),y+(dy||0),r,0,7); cx.fill(); };
+    if(arme){ cx.strokeStyle='rgba(255,80,50,'+(.45+.3*Math.sin(temps*26))+')'; cx.lineWidth=T*.08; cx.setLineDash([T*.24,T*.18]); cx.beginPath(); cx.arc(x,y,T*1.5,0,7); cx.stroke(); cx.setLineDash([]); }
+    rond(T*.38,'rgba(0,0,0,.3)',T*.05,T*.08);
+    cx.strokeStyle='#262C1B'; cx.lineWidth=T*.11; cx.lineCap='round'; cx.beginPath();
+    for(let k=0;k<6;k++){ const a=k*Math.PI/3+.3; cx.moveTo(x+Math.cos(a)*T*.22,y+Math.sin(a)*T*.22); cx.lineTo(x+Math.cos(a)*T*.38,y+Math.sin(a)*T*.38); }
+    cx.stroke();
+    rond(T*.31,'#3E4A29'); rond(T*.22,'#66763F',-T*.02,-T*.02);
+    rond(T*.1,feu?'#FF3B2F':'#7A1A12');
+    if(feu) rond(T*.04,'#FFD9D4',-T*.02,-T*.02);
   }
   function effets(dt){
     for(const a of anneaux){ a.t+=dt; const u=a.t/a.vie; if(u>=1) continue; cx.strokeStyle=a.c; cx.globalAlpha=1-u; cx.lineWidth=T*.16*(1-u)+1; cx.beginPath(); cx.arc(a.x*T,a.y*T,a.r*T*(.25+.75*Math.sqrt(u)),0,7); cx.stroke(); }

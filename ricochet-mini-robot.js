@@ -13,13 +13,17 @@ function robot(opts){
     let mx=0,my=0,vise=j.tour,tir=false,mine=false, urgent=false;
     // 1. esquiver : on essaie les 8 directions (et rester sur place) contre la course de chaque obus, on garde la plus sûre
     const bloque=(x,y)=>{ const i=Math.floor(x), k=Math.floor(y); return i<0||k<0||i>=M.W||k>=M.H||g.cases[k*M.W+i]!=='.'; };
+    // les mines du terrain pas encore déclenchées : ne pas rouler dessus
+    const piege=(x,y,marge)=>g.mines.some(m=>m.sol&&!m.alerte&&Math.hypot(m.x-x,m.y-y)<marge);
+    const interdit=(x,y)=>bloque(x,y)||piege(x,y,1.05);
     const courses=[];
     for(const ob of g.obus){ if(ob.mort||(ob.qui===j&&ob.age<.3)) continue; const s={x:ob.x,y:ob.y,dx:ob.dx,dy:ob.dy}; let reb=ob.reb; const pts=[];
       for(let k=0;k<14;k++){ const t=M.avancer(g,s,ob.v*.05); if(t.length){ if(reb<=0) break; reb--; } pts.push([s.x,s.y,(k+1)*.05]); } courses.push(pts); }
     const danger=(vx,vy)=>{ let pire=9, px=j.x, py=j.y, t0=0;
       for(let k=1;k<=14;k++){ const nx=px+vx*j.T.v*.05, ny=py+vy*j.T.v*.05; if(!bloque(nx+Math.sign(vx)*j.r*.8,py)) px=nx; if(!bloque(px,ny+Math.sign(vy)*j.r*.8)) py=ny;
         for(const c of courses){ const q=c[k-1]; if(q){ const e=Math.hypot(q[0]-px,q[1]-py)-j.r+k*.012; if(e<pire) pire=e; } }
-        for(const mm of g.mines){ if(mm.meche<k*.05+.5){ const e=Math.hypot(mm.x-px,mm.y-py)-1.75; if(e<pire) pire=e; } } }
+        for(const mm of g.mines){ if(mm.sol&&!mm.alerte){ const e=Math.hypot(mm.x-px,mm.y-py)-1; if(e<pire) pire=e; continue; }
+          if(mm.meche<k*.05+.5){ const e=Math.hypot(mm.x-px,mm.y-py)-1.75; if(e<pire) pire=e; } } }
       return pire; };
     const immobile=danger(0,0);
     if(immobile<.18){ let meilleur=immobile, choix=null;
@@ -27,7 +31,7 @@ function robot(opts){
       if(choix){ mx=choix[0]; my=choix[1]; urgent=true; } }
     const mn=M.mineProche(g,j,.5);
     if(!urgent&&mn){ mx=j.x-mn.x; my=j.y-mn.y; const l=Math.hypot(mx,my)||1; mx/=l; my/=l;
-      if(bloque(j.x+mx*.7,j.y+my*.7)){ const t=mx; mx=-my; my=t; if(bloque(j.x+mx*.7,j.y+my*.7)){ mx=-mx; my=-my; } } urgent=true; }
+      if(interdit(j.x+mx*.7,j.y+my*.7)){ const t=mx; mx=-my; my=t; if(interdit(j.x+mx*.7,j.y+my*.7)){ mx=-mx; my=-my; } } urgent=true; }
     // rester loin des barils : un tir ennemi peut les faire sauter
     if(!urgent){ const ci=Math.floor(j.x), cj=Math.floor(j.y);
       for(let k=cj-2;k<=cj+2&&!urgent;k++) for(let i=ci-2;i<=ci+2;i++) if(i>=0&&k>=0&&i<M.W&&k<M.H&&g.cases[k*M.W+i]==='t'&&Math.hypot(j.x-i-.5,j.y-k-.5)<1.9){
@@ -52,14 +56,15 @@ function robot(opts){
       mem.routeT-=dt; mem.strafeT-=dt;
       if(!mem.tir||loin>9){
         if(mem.routeT<=0){ mem.routeT=.5;
-          mem.route=M.chemin(g,j,e,(i,k)=>{ const c=g.cases[k*M.W+i]; return c!=='#'&&c!=='t'; })||M.chemin(g,j,e,(i,k)=>g.cases[k*M.W+i]!=='#')||[];
+          const sur=(i,k)=>!piege(i+.5,k+.5,1.2);
+          mem.route=M.chemin(g,j,e,(i,k)=>{ const c=g.cases[k*M.W+i]; return c!=='#'&&c!=='t'&&sur(i,k); })||M.chemin(g,j,e,(i,k)=>g.cases[k*M.W+i]!=='#'&&sur(i,k))||M.chemin(g,j,e,(i,k)=>g.cases[k*M.W+i]!=='#')||[];
           // coincé depuis un moment : aller ailleurs puis revenir
           mem.pos=mem.pos||[]; mem.pos.push([j.x,j.y]); if(mem.pos.length>6) mem.pos.shift();
           if(mem.pos.length>5&&Math.hypot(j.x-mem.pos[0][0],j.y-mem.pos[0][1])<.6){
             for(let k=0;k<20;k++){ const i=Math.floor(g.alea()*M.W), q=Math.floor(g.alea()*M.H); if(M.libre(g,i,q)){ mem.detour={x:i+.5,y:q+.5}; mem.detourT=2.5; break; } }
             mem.pos=[];
           }
-          if(mem.detourT>0){ mem.route=M.chemin(g,j,mem.detour)||mem.route; }
+          if(mem.detourT>0){ mem.route=M.chemin(g,j,mem.detour,(i,k)=>M.libre(g,i,k)&&sur(i,k))||mem.route; }
         }
         mem.detourT-=dt;
         while(mem.route.length&&Math.hypot(mem.route[0].x-j.x,mem.route[0].y-j.y)<.25) mem.route.shift();
@@ -77,10 +82,14 @@ function robot(opts){
       else {
         if(mem.strafeT<=0){ mem.strafeT=.6+g.alea()*.9; mem.strafe=-mem.strafe; }
         const a=Math.atan2(e.y-j.y,e.x-j.x)+Math.PI/2*mem.strafe; mx=Math.cos(a)*.6; my=Math.sin(a)*.6;
-        if(bloque(j.x+mx,j.y+my)){ mem.strafe=-mem.strafe; mx=-mx; my=-my; }
+        if(interdit(j.x+mx,j.y+my)){ mem.strafe=-mem.strafe; mx=-mx; my=-my; }
       }
       if(j.nMines<j.T.mines&&loin<2.2&&g.alea()<dt*2) mine=true;
     }
+    // dernier garde-fou : contourner une mine du terrain au lieu de s'en approcher
+    const approche=(vx,vy)=>g.mines.some(m=>{ if(!m.sol||m.alerte) return false; const d2=Math.hypot(j.x+vx*.45-m.x,j.y+vy*.45-m.y); return d2<1.05&&d2<Math.hypot(j.x-m.x,j.y-m.y); });
+    if((mx||my)&&approche(mx,my)){ const a0=Math.atan2(my,mx); mx=0; my=0;
+      for(const da of [.8,-.8,1.6,-1.6,2.4,-2.4]){ const vx=Math.cos(a0+da), vy=Math.sin(a0+da); if(!approche(vx,vy)&&!bloque(j.x+vx*.45,j.y+vy*.45)){ mx=vx; my=vy; break; } } }
     return {mx,my,vise,tir,mine};
   };
 }

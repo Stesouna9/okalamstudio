@@ -1,5 +1,6 @@
 // RICOCHET mini : 35 terrains dessinés à la main et 100 missions. Même format que Assets/Resources/niveaux.txt du jeu
-// (22 colonnes, 16 lignes ; # increvable, x mine seulement, b brique, t baril, ? bonus, P joueur, lettres = adversaires).
+// (22 colonnes, 16 lignes ; # increvable, x mine seulement, b brique, t baril, ? bonus, P joueur, lettres = adversaires,
+// o mine au sol, propre au mini-jeu).
 (function(root){
 'use strict';
 const TERRAINS={"plage":["......................","......................","..................1...",".........bb...........",".........bb.......4...","......................","......................","..P.........##.....2..","............##........","......................",".........bb...........",".........bb.......3...","......................","..................5...",".............6........","......................"],
@@ -44,7 +45,39 @@ function mission(n){
   if(miroir.includes('h')) rows=rows.map(r=>[...r].reverse().join(''));
   if(miroir.includes('v')) rows=rows.slice().reverse();
   rows=rows.map(r=>r.replace(/[1-9]/g,d=>adversaires[+d-1]||'.'));
+  rows=miner(rows,n);
   return {mission:n,terrain:nom,rows,adversaires};
+}
+function hasard(graine){ let a=graine>>>0; return ()=>{ a=(a+0x6D2B79F5)>>>0; let t=a; t=Math.imul(t^(t>>>15),t|1); t^=t+Math.imul(t^(t>>>7),t|61); return ((t^(t>>>14))>>>0)/4294967296; }; }
+// Mines au sol : deux dès la mission 2, jusqu'à six. Toujours loin du départ et des adversaires,
+// en terrain dégagé, et sans jamais fermer le chemin vers un adversaire.
+function miner(rows,n){
+  const k=n<2?0:Math.min(6,2+Math.floor(n/18));
+  if(!k) return rows;
+  const g=rows.map(r=>[...r]), H=g.length, W=g[0].length, al=hasard(n*7919+3), voisins=[[1,0],[-1,0],[0,1],[0,-1]];
+  let P=null; const eux=[];
+  for(let j=0;j<H;j++) for(let i=0;i<W;i++){ if(g[j][i]==='P') P=[i,j]; else if(/[A-Z]/.test(g[j][i])) eux.push([i,j]); }
+  const loin=(p,q,d)=>Math.hypot(p[0]-q[0],p[1]-q[1])>=d;
+  const vide=(i,j)=>i>=0&&j>=0&&i<W&&j<H&&g[j][i]==='.';
+  const cases=[];
+  for(let j=1;j<H-1;j++) for(let i=1;i<W-1;i++) if(vide(i,j)&&loin([i,j],P,5)&&eux.every(e=>loin([i,j],e,2.5))&&voisins.filter(([x,y])=>vide(i+x,j+y)).length>=3) cases.push([i,j]);
+  // de préférence sur la route vers les adversaires, là où on roulera
+  const d=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]), note=new Map(cases.map(c=>[c,Math.min(...eux.map(e=>d(P,c)+d(c,e)-d(P,e)))+al()*4]));
+  cases.sort((a,b)=>note.get(a)-note.get(b));
+  // combien d'adversaires on rejoint sans passer à portée d'une mine
+  const joints=mines=>{
+    const vu=new Set([P[1]*W+P[0]]), file=[P];
+    while(file.length){ const [i,j]=file.shift(); for(const [x,y] of voisins){ const u=i+x, v=j+y, c=v*W+u;
+      if(u<0||v<0||u>=W||v>=H||vu.has(c)||g[v][u]==='#'||g[v][u]==='t'||!mines.every(m=>loin([u,v],m,1.5))) continue; vu.add(c); file.push([u,v]); } }
+    return eux.filter(e=>vu.has(e[1]*W+e[0])).length;
+  };
+  const tous=joints([]), mines=[];
+  for(const c of cases){
+    if(mines.length>=k) break;
+    if(mines.every(m=>loin(c,m,3.5))&&joints([...mines,c])>=tous) mines.push(c);
+  }
+  for(const [i,j] of mines) g[j][i]='o';
+  return g.map(r=>r.join(''));
 }
 function texte(){ let s=''; for(let n=1;n<=MISSIONS.length;n++) s+='@Mission '+n+'\n'+mission(n).rows.join('\n')+'\n'; return s; }
 const API={TERRAINS,MISSIONS,total:MISSIONS.length,mission,texte};

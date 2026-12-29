@@ -28,7 +28,7 @@
 - [Kotoba](https://okalamstudio.com/kotoba.html): word game in French and Japanese.
 - [VoteDay](https://okalamstudio.com/voteday.html): one question a day, the whole world answers.
 - [Isaac Guide](https://okalamstudio.com/isaac/): unofficial guide to The Binding of Isaac.
-- [RICOCHET](https://okalamstudio.com/ricochet.html): upcoming tank game, with a playable 100-mission mini-game.
+- [RICOCHET](https://okalamstudio.com/ricochet.html): upcoming tank game, with Petit Ricochet, a free 100-mission browser game (keyboard, touch or gamepad).
 - [Little ToT](https://okalamstudio.com/littleTot.html): relaxing adventure game.
 - [Mini-games](https://okalamstudio.com/games.html): free browser games, including a multilingual SUTOM-style word game.
 - [Collaborations](https://okalamstudio.com/collaborations.html): media kits and brand partnerships for creators.

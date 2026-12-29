@@ -4,6 +4,8 @@
 (function(root){
 'use strict';
 const W=22, H=16, R=0.38, RK=0.48, RS=0.11, PAS=0.05;
+// mines du terrain ('o') : distance qui les déclenche, mèche, souffle (plus court que celui d'une mine posée : on peut s'en sortir)
+const DECL=.95, MECHE_SOL=1, RAYON_SOL=1.35;
 const TYPES={
   P:{couleur:'#3FA9F5',v:2.7,rot:99,recharge:.22,vo:6.2,err:0,obus:5,reb:1,mines:2,pv:1},
   S:{couleur:'#B8997A',v:0,rot:1.1,recharge:2.8,vo:4.2,err:.28,obus:1,reb:1,mines:0,pv:1},
@@ -37,6 +39,7 @@ function creer(def, opts){
     const c=lignes[j][i];
     if(c==='P'||TYPES[c]){ g.chars.push(nouveauChar(g,id++,c,i+.5,j+.5)); }
     else if(SOLIDE(c)) g.cases[j*W+i]=c;
+    else if(c==='o') g.mines.push({x:i+.5,y:j+.5,qui:null,age:9,meche:Infinity,alerte:false,sol:true});
   }
   g.joueur=g.chars.find(t=>t.l==='P');
   if(opts.bouclier) g.joueur.bouclier=true;
@@ -110,6 +113,15 @@ function bouche(g,t,angle){
 }
 // un mur juste devant le canon : le tir reviendrait aussitôt dans la figure
 function rebondProche(g,t,angle){ const r=tracer(g,t,angle,0,{max:1.4,pas:.05}); return !r.qui&&!r.brique&&r.longueur<1.4; }
+// l'obus d'un adversaire doit-il passer sur une mine du terrain proche de lui ou d'un camarade ?
+function surUneMine(g,t,pts){
+  for(const m of g.mines){
+    if(!m.sol||!g.chars.some(o=>o.vivant&&o.equipe===t.equipe&&Math.hypot(o.x-m.x,o.y-m.y)<1.7)) continue;
+    for(let k=1;k<pts.length;k++){ const [ax,ay]=pts[k-1], [bx,by]=pts[k], dx=bx-ax, dy=by-ay, l2=dx*dx+dy*dy||1e-9, u=Math.max(0,Math.min(1,((m.x-ax)*dx+(m.y-ay)*dy)/l2));
+      if(Math.hypot(ax+dx*u-m.x,ay+dy*u-m.y)<.32) return true; }
+  }
+  return false;
+}
 function vueDirecte(g,t,c){ return tracer(g,t,Math.atan2(c.y-t.y,c.x-t.x),0,{max:dist(t,c)+1}).qui===c; }
 
 // Cherche un angle (au besoin avec rebonds) qui atteint `cible`, en commençant par les plus proches du tir direct.
@@ -240,6 +252,7 @@ function menace(g,t,horizon){
 function mineProche(g,t,marge){
   let pire=null, dm=1e9;
   for(const m of g.mines){
+    if(m.sol&&!m.alerte) continue;
     const d=Math.hypot(m.x-t.x,m.y-t.y);
     if(d<(m.tonneau?1.6:1.65)+marge&&d<dm){ dm=d; pire=m; }
   }
@@ -280,7 +293,7 @@ function choisirBut(g,t){
       if(vueDirecte(g,{x:p.x,y:p.y,r:t.r,l:t.l},c)) v+=2.5;
       v+=g.alea();
     }
-    if(g.mines.some(m=>Math.hypot(m.x-p.x,m.y-p.y)<2.2)) v-=6;
+    if(g.mines.some(m=>(!m.sol||m.alerte)&&Math.hypot(m.x-p.x,m.y-p.y)<2.2)) v-=6;
     if(v>note){ note=v; meilleur=p; }
   }
   return meilleur;
@@ -326,8 +339,8 @@ function agir(g,t,dt){
   if(!T.v) t.corps=tourner(t.corps,t.tour,dt*.4);
   if(ia.tirer&&g.temps>g.diff.grace&&t.recharge<=0&&Math.abs(wrap(t.tour-ia.vise))<.09){
     // on ne se tire pas dessus, ni sur un camarade
-    const r=tracer(g,t,t.tour,T.reb,{pas:.12,max:26});
-    if(r.qui!==t&&!(r.qui&&r.qui.equipe===t.equipe)&&!rebondProche(g,t,t.tour)){
+    const r=tracer(g,t,t.tour,T.reb,{pas:.12,max:26,points:true});
+    if(r.qui!==t&&!(r.qui&&r.qui.equipe===t.equipe)&&!rebondProche(g,t,t.tour)&&!surUneMine(g,t,r.points)){
       if(tirer(g,t)){ ia.err=(g.alea()*2-1)*T.err*g.diff.err; ia.t=Math.min(ia.t,.05); ia.tirer=false; }
     } else ia.tirer=false;
   }
@@ -408,13 +421,15 @@ function pas(g,entree,dt){
   // mines
   for(const m of g.mines){
     m.age+=dt; m.meche-=dt;
-    if(!m.tonneau&&!m.alerte&&m.age>1.1&&g.chars.some(t=>t.vivant&&t!==m.qui&&Math.hypot(t.x-m.x,t.y-m.y)<1.15)){ m.alerte=true; m.meche=Math.min(m.meche,.65); }
+    // mine du terrain : seul le joueur la déclenche en roulant dessus, le souffle touche tout le monde
+    if(m.sol){ if(!m.alerte&&j.vivant&&Math.hypot(j.x-m.x,j.y-m.y)<DECL){ m.alerte=true; m.meche=MECHE_SOL; g.evts.push({type:'alerte',x:m.x,y:m.y}); } }
+    else if(!m.tonneau&&!m.alerte&&m.age>1.1&&g.chars.some(t=>t.vivant&&t!==m.qui&&Math.hypot(t.x-m.x,t.y-m.y)<1.15)){ m.alerte=true; m.meche=Math.min(m.meche,.65); g.evts.push({type:'alerte',x:m.x,y:m.y}); }
     if(!m.alerte&&m.meche<2) m.alerte=true;
   }
   let sautent=g.mines.filter(m=>m.meche<=0);
   if(sautent.length){
     g.mines=g.mines.filter(m=>m.meche>0);
-    for(const m of sautent){ if(m.qui) m.qui.nMines--; exploser(g,m.x,m.y,m.tonneau?1.6:1.65); }
+    for(const m of sautent){ if(m.qui) m.qui.nMines--; exploser(g,m.x,m.y,m.tonneau?1.6:m.sol?RAYON_SOL:1.65); }
   }
   // issue
   if(!j.vivant){ g.fini='perdu'; }
