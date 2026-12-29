@@ -29,8 +29,15 @@ body.rc-page{background:#08061A;overflow-x:clip;}
 .rc-hero{position:relative;height:100svh;min-height:560px;display:flex;align-items:flex-end;justify-content:center;text-align:center;overflow:hidden;}
 .rc-hero .rc-voile{background:radial-gradient(120% 90% at 50% 40%,transparent 45%,rgba(8,6,26,.55) 100%),linear-gradient(180deg,rgba(8,6,26,.55) 0%,transparent 22%,transparent 46%,rgba(8,6,26,.72) 74%,#08061A 100%);}
 .rc-hero-in{position:relative;width:100%;padding:0 20px clamp(64px,9vh,110px);display:flex;flex-direction:column;align-items:center;}
-.rc-titre{position:relative;width:min(1080px,94vw,120vh);aspect-ratio:1718/334;margin:0 0 clamp(8px,2vh,20px);}
+.rc-titre{position:relative;width:min(1080px,94vw,120vh);aspect-ratio:1718/334;margin:calc(min(1080px,94vw,120vh) * .14) 0 clamp(8px,2vh,20px);}
+@media(max-width:700px){.rc-titre .rc-super{left:-1%;width:45%;}}
 .rc-lettre{position:absolute;display:block;opacity:0;will-change:transform;}
+/* le panneau SUPER, posé comme dans le jeu : derrière les lettres, débordant à gauche du R */
+.rc-super{position:absolute;display:block;left:-5.17%;top:-76.4%;width:42.2%;opacity:0;}
+.rc-super img{display:block;width:100%;height:auto;filter:drop-shadow(0 12px 16px rgba(0,0,0,.45));}
+.rc-titre.go .rc-super{animation:rcPose .6s cubic-bezier(.3,1.7,.5,1) .75s forwards;}
+.rc-titre.pose .rc-super{opacity:1;animation:rcFlotte 3.6s ease-in-out infinite alternate;}
+@keyframes rcPose{0%{opacity:0;transform:scale(2) rotate(-12deg);}100%{opacity:1;transform:none;}}
 .rc-lettre img{display:block;width:100%;height:100%;filter:drop-shadow(0 12px 16px rgba(0,0,0,.55));}
 .rc-titre.go .rc-lettre{animation:rcChute .75s cubic-bezier(.28,1.7,.45,1) forwards,rcFlotte 3.6s ease-in-out infinite alternate;animation-delay:calc(var(--k) * 70ms),calc(1.4s + var(--k) * 210ms);}
 /* filet : quoi qu'il arrive à l'animation, le titre est là au bout de quelques secondes */
@@ -126,7 +133,7 @@ body.rc-page{background:#08061A;overflow-x:clip;}
 .rc-actes .a1,.rc-actes .a2{margin-bottom:25svh;}
 }
 @media(prefers-reduced-motion:reduce){
-.rc-lettre,.rc-mot span,.rc-slogan span{opacity:1 !important;animation:none !important;}
+.rc-lettre,.rc-super,.rc-mot span,.rc-slogan span{opacity:1 !important;animation:none !important;}
 .rc-hero-in>*{opacity:1 !important;transform:none !important;transition:none !important;}
 .rc-descendre i,.rc-rond{animation:none;}
 .rc-acte{position:relative;}
