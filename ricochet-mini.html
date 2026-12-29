@@ -13,7 +13,7 @@
 <link rel="icon" href="ricochet-media/icone.png"/>
 <link rel="apple-touch-icon" href="ricochet-media/icone.png"/>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="ricochet-mini.css?v=20261229c"/>
+<link rel="stylesheet" href="ricochet-mini.css?v=20261229e"/>
 </head>
 <body>
 <header class="rcm-haut">
@@ -22,8 +22,6 @@
   <div class="rcm-outils">
     <span id="rcm-vies" class="rcm-vies"></span>
     <button type="button" id="rcm-visee" data-t-titre="visee">⌖</button>
-    <button type="button" id="rcm-musique" data-t-titre="musique" hidden>♫</button>
-    <button type="button" id="rcm-son" data-t-titre="son">♪</button>
     <button type="button" id="rcm-plein" data-t-titre="plein">⛶</button>
     <button type="button" id="rcm-pausebtn" data-t-titre="pause">❚❚</button>
   </div>
@@ -35,12 +33,13 @@
   <p id="rcm-astuce" aria-live="polite"></p>
 
   <section class="rcm-ecran" id="rcm-titre">
-    <div class="rcm-marque"><span class="rcm-petit">Petit</span><img src="ricochet-media/logo.webp" alt="Ricochet"/></div>
+    <div class="rcm-marque"><span class="rcm-petit">Petit</span><img src="ricochet-media/logo.webp?v=char" alt="Ricochet"/></div>
     <p class="rcm-sous" data-t="sous">Petit Ricochet · 100 missions</p>
     <div class="rcm-boutons">
       <button type="button" class="rcm-btn" id="rcm-jouer">Jouer</button>
       <button type="button" class="rcm-btn alt" id="rcm-ouvrir-choix" data-t="missions">Missions</button>
     </div>
+    <div class="rcm-reglages"><button type="button" class="rcm-opt" data-opt="son"></button><button type="button" class="rcm-opt" data-opt="musique"></button></div>
     <p class="rcm-aide" id="rcm-aide"></p>
     <div id="rcm-langues"></div>
   </section>
@@ -57,6 +56,7 @@
       <button type="button" class="rcm-btn" id="rcm-reprendre" data-t="reprendre">Reprendre</button>
       <button type="button" class="rcm-btn alt" data-menu data-t="menu">Menu</button>
     </div>
+    <div class="rcm-reglages"><button type="button" class="rcm-opt" data-opt="son"></button><button type="button" class="rcm-opt" data-opt="musique"></button></div>
   </section>
 
   <section class="rcm-ecran clair" id="rcm-gagne">
@@ -76,7 +76,7 @@
   </section>
 
   <section class="rcm-ecran" id="rcm-victoire">
-    <div class="rcm-marque"><span class="rcm-petit">Petit</span><img src="ricochet-media/logo.webp" alt="Ricochet"/></div>
+    <div class="rcm-marque"><span class="rcm-petit">Petit</span><img src="ricochet-media/logo.webp?v=char" alt="Ricochet"/></div>
     <p></p>
     <button type="button" class="rcm-btn" data-menu data-t="menu">Menu</button>
   </section>
@@ -91,12 +91,12 @@
   </div>
 </footer>
 
-<script src="ricochet-mini-moteur.js?v=20261229c"></script>
-<script src="ricochet-mini-niveaux.js?v=20261229c"></script>
-<script src="ricochet-mini-robot.js?v=20261229c"></script>
-<script src="ricochet-mini-vue.js?v=20261229c"></script>
-<script src="ricochet-mini-son.js?v=20261229c"></script>
-<script src="ricochet-mini.js?v=20261229c"></script>
+<script src="ricochet-mini-moteur.js?v=20261229e"></script>
+<script src="ricochet-mini-niveaux.js?v=20261229e"></script>
+<script src="ricochet-mini-robot.js?v=20261229e"></script>
+<script src="ricochet-mini-vue.js?v=20261229e"></script>
+<script src="ricochet-mini-son.js?v=20261229e"></script>
+<script src="ricochet-mini.js?v=20261229e"></script>
 <script>window.goatcounter={path:function(p){return location.host+p}}</script>
 <script data-goatcounter="https://stats.2-29-41-109.sslip.io/count" async src="https://stats.2-29-41-109.sslip.io/count.js"></script>
 </body>

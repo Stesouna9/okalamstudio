@@ -373,3 +373,5 @@ a.sbadge:hover,span.sbadge[onclick]:hover{transform:translateY(-2px);filter:brig
 .sbadge.soon img{opacity:.42;filter:grayscale(1);}
 .sbadge.soon em{position:absolute;top:-9px;right:-8px;font-style:normal;font-family:'Space Mono',monospace;font-size:.56rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;line-height:1;color:#0A1016 !important;background:#F2C21A;padding:4px 8px;border-radius:20px;box-shadow:0 4px 12px rgba(0,0,0,.4);}
 .store-badges.sm .sbadge{height:42px;}
+/* Windows n’affiche pas les drapeaux, seulement deux lettres : en clair pour qu’on les lise */
+html .flag-btn,html .flag-btn-s,html .flag-btn-p{color:var(--text,#e8edf5);}

@@ -5,19 +5,20 @@ const M=window.RicochetMoteur, N=window.RicochetMissions, Son=window.RicochetSon
 const $=s=>document.querySelector(s);
 const TXT={
 fr:{jouer:'Jouer',continuer:'Continuer · mission {n}',missions:'Missions',mission:'Mission',sous:'Petit Ricochet · 100 missions',pret:'Prêt ?',go:'Go !',reussie:'Mission accomplie !',vieplus:'+1 vie',suivante:'Mission suivante',touche:'Touché !',perdu:'Partie terminée',recommencer:'Reprendre à la mission {n}',victoire:'Les 100 missions sont réussies !',pause:'Pause',reprendre:'Reprendre',menu:'Menu',retour:'RICOCHET',adversaires:'{n} adversaire(s)',boss:'Boss',
-  aide_clavier:'ZQSD ou flèches : avancer · Souris : viser · Clic ou Espace : tirer · E ou clic droit : mine',aide_tactile:'Joystick gauche : avancer · Joystick orange : viser, relâche pour tirer (touche-le : tir sur le plus proche) · Bouton rouge : mine',aide_manette:'Manette : stick gauche avancer · stick droit viser · RT ou A tirer · LT ou B mine · Start pause',musique:'Musique',visee:'Aide à la visée',son:'Son',plein:'Plein écran',retourner:'Tourne ton téléphone pour voir plus grand',bonus:{bouclier:'BOUCLIER',rapide:'TIR RAPIDE',turbo:'TURBO'}},
+  aide_clavier:'ZQSD ou flèches : avancer · Souris : viser · Clic ou Espace : tirer · E ou clic droit : mine',aide_tactile:'Joystick gauche : avancer · Joystick orange : viser, relâche pour tirer (touche-le : tir sur le plus proche) · Bouton rouge : mine',aide_manette:'Manette : stick gauche avancer · stick droit viser · RT ou A tirer · LT ou B mine · Start pause',musique:'Musique',visee:'Aide à la visée',son:'Bruitages',oui:'oui',non:'non',plein:'Plein écran',retourner:'Tourne ton téléphone pour voir plus grand',bonus:{bouclier:'BOUCLIER',rapide:'TIR RAPIDE',turbo:'TURBO'}},
 en:{jouer:'Play',continuer:'Continue · mission {n}',missions:'Missions',mission:'Mission',sous:'Petit Ricochet · 100 missions',pret:'Ready?',go:'Go!',reussie:'Mission complete!',vieplus:'+1 life',suivante:'Next mission',touche:'Hit!',perdu:'Game over',recommencer:'Restart from mission {n}',victoire:'All 100 missions cleared!',pause:'Paused',reprendre:'Resume',menu:'Menu',retour:'RICOCHET',adversaires:'{n} enemy tank(s)',boss:'Boss',
-  aide_clavier:'WASD or arrows: drive · Mouse: aim · Click or Space: fire · E or right click: mine',aide_tactile:'Left stick: drive · Orange stick: aim, release to fire (tap it: hit the nearest) · Red button: mine',aide_manette:'Gamepad: left stick drive · right stick aim · RT or A fire · LT or B mine · Start pause',musique:'Music',visee:'Aim guide',son:'Sound',plein:'Full screen',retourner:'Rotate your phone for a bigger view',bonus:{bouclier:'SHIELD',rapide:'RAPID FIRE',turbo:'TURBO'}},
+  aide_clavier:'WASD or arrows: drive · Mouse: aim · Click or Space: fire · E or right click: mine',aide_tactile:'Left stick: drive · Orange stick: aim, release to fire (tap it: hit the nearest) · Red button: mine',aide_manette:'Gamepad: left stick drive · right stick aim · RT or A fire · LT or B mine · Start pause',musique:'Music',visee:'Aim guide',son:'Sound effects',oui:'on',non:'off',plein:'Full screen',retourner:'Rotate your phone for a bigger view',bonus:{bouclier:'SHIELD',rapide:'RAPID FIRE',turbo:'TURBO'}},
 ja:{jouer:'プレイ',continuer:'続きから · ミッション {n}',missions:'ミッション',mission:'ミッション',sous:'Petit Ricochet · 全100ミッション',pret:'よーい…',go:'スタート！',reussie:'ミッションクリア！',vieplus:'残機 +1',suivante:'次のミッション',touche:'被弾！',perdu:'ゲームオーバー',recommencer:'ミッション {n} から再開',victoire:'全100ミッションクリア！',pause:'ポーズ',reprendre:'再開',menu:'メニュー',retour:'RICOCHET',adversaires:'敵戦車 {n}両',boss:'ボス',
-  aide_clavier:'WASD／矢印：移動 · マウス：照準 · クリック／スペース：発射 · E／右クリック：地雷',aide_tactile:'左スティック：移動 · オレンジのスティック：狙って指を離すと発射（タップで一番近い敵へ） · 赤いボタン：地雷',aide_manette:'コントローラー：左スティック移動 · 右スティック照準 · RT／Aで発射 · LT／Bで地雷 · Startでポーズ',musique:'音楽',visee:'照準ガイド',son:'サウンド',plein:'全画面',retourner:'横向きにすると大きく表示できます',bonus:{bouclier:'シールド',rapide:'連射',turbo:'ターボ'}},
+  aide_clavier:'WASD／矢印：移動 · マウス：照準 · クリック／スペース：発射 · E／右クリック：地雷',aide_tactile:'左スティック：移動 · オレンジのスティック：狙って指を離すと発射（タップで一番近い敵へ） · 赤いボタン：地雷',aide_manette:'コントローラー：左スティック移動 · 右スティック照準 · RT／Aで発射 · LT／Bで地雷 · Startでポーズ',musique:'音楽',visee:'照準ガイド',son:'効果音',oui:'オン',non:'オフ',plein:'全画面',retourner:'横向きにすると大きく表示できます',bonus:{bouclier:'シールド',rapide:'連射',turbo:'ターボ'}},
 zh:{jouer:'开始游戏',continuer:'继续 · 第 {n} 关',missions:'关卡',mission:'任务',sous:'Petit Ricochet · 100 个任务',pret:'准备…',go:'开始！',reussie:'任务完成！',vieplus:'生命 +1',suivante:'下一个任务',touche:'被击中！',perdu:'游戏结束',recommencer:'从第 {n} 关重新开始',victoire:'100 个任务全部完成！',pause:'暂停',reprendre:'继续',menu:'菜单',retour:'RICOCHET',adversaires:'{n} 辆敌方坦克',boss:'Boss',
-  aide_clavier:'WASD／方向键：移动 · 鼠标：瞄准 · 点击／空格：开火 · E／右键：地雷',aide_tactile:'左摇杆：移动 · 橙色摇杆：瞄准，松手开火（轻点打最近的敌人） · 红色按钮：地雷',aide_manette:'手柄：左摇杆移动 · 右摇杆瞄准 · RT 或 A 开火 · LT 或 B 放雷 · Start 暂停',musique:'音乐',visee:'瞄准辅助',son:'声音',plein:'全屏',retourner:'横屏可以看得更大',bonus:{bouclier:'护盾',rapide:'连射',turbo:'加速'}},
+  aide_clavier:'WASD／方向键：移动 · 鼠标：瞄准 · 点击／空格：开火 · E／右键：地雷',aide_tactile:'左摇杆：移动 · 橙色摇杆：瞄准，松手开火（轻点打最近的敌人） · 红色按钮：地雷',aide_manette:'手柄：左摇杆移动 · 右摇杆瞄准 · RT 或 A 开火 · LT 或 B 放雷 · Start 暂停',musique:'音乐',visee:'瞄准辅助',son:'音效',oui:'开',non:'关',plein:'全屏',retourner:'横屏可以看得更大',bonus:{bouclier:'护盾',rapide:'连射',turbo:'加速'}},
 es:{jouer:'Jugar',continuer:'Continuar · misión {n}',missions:'Misiones',mission:'Misión',sous:'Petit Ricochet · 100 misiones',pret:'¿Listo?',go:'¡Ya!',reussie:'¡Misión cumplida!',vieplus:'+1 vida',suivante:'Siguiente misión',touche:'¡Tocado!',perdu:'Fin de la partida',recommencer:'Volver a la misión {n}',victoire:'¡Las 100 misiones superadas!',pause:'Pausa',reprendre:'Seguir',menu:'Menú',retour:'RICOCHET',adversaires:'{n} tanque(s) enemigo(s)',boss:'Jefe',
-  aide_clavier:'WASD o flechas: avanzar · Ratón: apuntar · Clic o Espacio: disparar · E o clic derecho: mina',aide_tactile:'Joystick izquierdo: avanzar · Joystick naranja: apunta y suelta para disparar (tócalo: al más cercano) · Botón rojo: mina',aide_manette:'Mando: stick izquierdo avanzar · stick derecho apuntar · RT o A disparar · LT o B mina · Start pausa',musique:'Música',visee:'Ayuda de puntería',son:'Sonido',plein:'Pantalla completa',retourner:'Gira el teléfono para verlo más grande',bonus:{bouclier:'ESCUDO',rapide:'TIRO RÁPIDO',turbo:'TURBO'}},
+  aide_clavier:'WASD o flechas: avanzar · Ratón: apuntar · Clic o Espacio: disparar · E o clic derecho: mina',aide_tactile:'Joystick izquierdo: avanzar · Joystick naranja: apunta y suelta para disparar (tócalo: al más cercano) · Botón rojo: mina',aide_manette:'Mando: stick izquierdo avanzar · stick derecho apuntar · RT o A disparar · LT o B mina · Start pausa',musique:'Música',visee:'Ayuda de puntería',son:'Efectos',oui:'sí',non:'no',plein:'Pantalla completa',retourner:'Gira el teléfono para verlo más grande',bonus:{bouclier:'ESCUDO',rapide:'TIRO RÁPIDO',turbo:'TURBO'}},
 pt:{jouer:'Jogar',continuer:'Continuar · missão {n}',missions:'Missões',mission:'Missão',sous:'Petit Ricochet · 100 missões',pret:'Pronto?',go:'Já!',reussie:'Missão cumprida!',vieplus:'+1 vida',suivante:'Missão seguinte',touche:'Atingido!',perdu:'Fim do jogo',recommencer:'Recomeçar na missão {n}',victoire:'As 100 missões concluídas!',pause:'Pausa',reprendre:'Continuar',menu:'Menu',retour:'RICOCHET',adversaires:'{n} tanque(s) inimigo(s)',boss:'Chefe',
-  aide_clavier:'WASD ou setas: avançar · Rato: apontar · Clique ou Espaço: disparar · E ou clique direito: mina',aide_tactile:'Joystick esquerdo: avançar · Joystick laranja: aponta e larga para disparar (um toque: o mais próximo) · Botão vermelho: mina',aide_manette:'Comando: stick esquerdo avançar · stick direito apontar · RT ou A disparar · LT ou B mina · Start pausa',musique:'Música',visee:'Ajuda de mira',son:'Som',plein:'Ecrã inteiro',retourner:'Roda o telefone para ver maior',bonus:{bouclier:'ESCUDO',rapide:'TIRO RÁPIDO',turbo:'TURBO'}}
+  aide_clavier:'WASD ou setas: avançar · Rato: apontar · Clique ou Espaço: disparar · E ou clique direito: mina',aide_tactile:'Joystick esquerdo: avançar · Joystick laranja: aponta e larga para disparar (um toque: o mais próximo) · Botão vermelho: mina',aide_manette:'Comando: stick esquerdo avançar · stick direito apontar · RT ou A disparar · LT ou B mina · Start pausa',musique:'Música',visee:'Ajuda de mira',son:'Efeitos',oui:'sim',non:'não',plein:'Ecrã inteiro',retourner:'Roda o telefone para ver maior',bonus:{bouclier:'ESCUDO',rapide:'TIRO RÁPIDO',turbo:'TURBO'}}
 };
-const DRAPEAUX={en:'🇬🇧',fr:'🇫🇷',ja:'🇯🇵',zh:'🇨🇳',es:'🇪🇸',pt:'🇵🇹'};
+// les noms en toutes lettres : Windows n'affiche pas les drapeaux, seulement deux lettres
+const NOMS={fr:'Français',en:'English',ja:'日本語',zh:'中文',es:'Español',pt:'Português'};
 const lire=(k,d)=>{ try{ const v=localStorage.getItem(k); return v==null?d:v; }catch(e){ return d; } };
 const ecrire=(k,v)=>{ try{ localStorage.setItem(k,v); }catch(e){} };
 let lang=lire('okalam_lang','')||(navigator.language||'fr').slice(0,2); if(!TXT[lang]) lang='en';
@@ -224,10 +225,15 @@ function manette(dt){
 addEventListener('pointerdown',()=>{ if(avecManette){ avecManette=false; choisir(null); traduireAide(); } },{capture:true});
 addEventListener('gamepadconnected',()=>{ avecManette=true; traduireAide(); if(etat==='jeu') aider(); });
 
-function basculerSon(){ Son.couper(!Son.muet()); majBoutons(); }
-function majBoutons(){ $('#rcm-son').classList.toggle('off',Son.muet()); $('#rcm-musique').classList.toggle('off',Son.sansMusique()); $('#rcm-visee').classList.toggle('off',!prog.visee); }
-$('#rcm-son').addEventListener('click',basculerSon);
-$('#rcm-musique').addEventListener('click',()=>{ Son.couperMusique(!Son.sansMusique()); majBoutons(); });
+// réglages du son : dans le jeu (écran titre et pause)
+function majBoutons(){
+  document.querySelectorAll('.rcm-opt').forEach(b=>{ const musique=b.dataset.opt==='musique', on=!(musique?Son.sansMusique():Son.muet());
+    b.classList.toggle('oui',on); b.setAttribute('aria-pressed',on); b.textContent=t(musique?'musique':'son')+' : '+t(on?'oui':'non'); });
+  $('#rcm-visee').classList.toggle('off',!prog.visee);
+}
+document.querySelectorAll('.rcm-opt').forEach(b=>b.addEventListener('click',()=>{ if(b.dataset.opt==='musique') Son.couperMusique(!Son.sansMusique()); else Son.couper(!Son.muet()); majBoutons(); }));
+// le réglage de la musique n'apparaît que si le morceau est là
+fetch('ricochet-media/musique.mp3',{method:'HEAD'}).then(r=>{ if(r.ok) document.body.classList.add('avec-musique'); }).catch(()=>{});
 $('#rcm-visee').addEventListener('click',()=>{ prog.visee=!prog.visee; sauver(); majBoutons(); });
 $('#rcm-pausebtn').addEventListener('click',()=>etat==='pause'?reprendre():pause());
 const plein=$('#rcm-plein'); if(!document.documentElement.requestFullscreen) plein.hidden=true;
@@ -244,14 +250,14 @@ function traduire(){
   document.documentElement.lang=lang;
   document.querySelectorAll('[data-t]').forEach(e=>{ e.textContent=t(e.dataset.t); });
   document.querySelectorAll('[data-t-titre]').forEach(e=>{ e.title=t(e.dataset.tTitre); e.setAttribute('aria-label',t(e.dataset.tTitre)); });
-  traduireAide();
+  traduireAide(); majBoutons();
   window.RicochetVue.noms=TXT[lang].bonus;
   document.querySelectorAll('#rcm-langues button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
   if(etat==='titre') $('#rcm-jouer').textContent=(prog.mission>1&&prog.vies>0)?t('continuer',prog.mission):t('jouer');
   hud();
 }
 const zoneLangues=$('#rcm-langues');
-for(const l of Object.keys(TXT)){ const b=document.createElement('button'); b.type='button'; b.dataset.l=l; b.textContent=DRAPEAUX[l]; b.setAttribute('aria-label',l); b.addEventListener('click',()=>{ lang=l; ecrire('okalam_lang',l); traduire(); }); zoneLangues.appendChild(b); }
+for(const l of Object.keys(TXT)){ const b=document.createElement('button'); b.type='button'; b.dataset.l=l; b.textContent=NOMS[l]; b.lang=l; b.addEventListener('click',()=>{ lang=l; ecrire('okalam_lang',l); traduire(); }); zoneLangues.appendChild(b); }
 
 // ---------- la boucle ----------
 function son(evts){ for(const e of evts) Son.jouer(e.type); }
