@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"/>
+<meta name="theme-color" content="#0E0B22"/>
+<title>RICOCHET mini · 100 missions | OKALAM Studio</title>
+<meta name="description" content="Le mini-jeu RICOCHET : 100 missions de chars où les obus rebondissent. Gratuit, dans le navigateur, sur ordinateur et téléphone."/>
+<meta property="og:title" content="RICOCHET mini · 100 missions"/>
+<meta property="og:description" content="Vise, ricoche, survis. Le mini-jeu RICOCHET, gratuit dans le navigateur."/>
+<meta property="og:image" content="https://okalamstudio.com/ricochet-media/affiche.jpg"/>
+<link rel="canonical" href="https://okalamstudio.com/ricochet-mini.html"/>
+<link rel="icon" href="ricochet-media/icone.png"/>
+<link rel="apple-touch-icon" href="ricochet-media/icone.png"/>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="ricochet-mini.css?v=20261229"/>
+</head>
+<body>
+<header class="rcm-haut">
+  <a href="ricochet.html" class="rcm-retour">← <span data-t="retour">RICOCHET</span></a>
+  <div class="rcm-etat"><strong id="rcm-num"></strong><span id="rcm-ennemis"></span></div>
+  <div class="rcm-outils">
+    <span id="rcm-vies" class="rcm-vies"></span>
+    <button type="button" id="rcm-visee" data-t-titre="visee">⌖</button>
+    <button type="button" id="rcm-son" data-t-titre="son">♪</button>
+    <button type="button" id="rcm-plein" data-t-titre="plein">⛶</button>
+    <button type="button" id="rcm-pausebtn" data-t-titre="pause">❚❚</button>
+  </div>
+</header>
+
+<main id="rcm-scene">
+  <canvas id="rcm-toile" aria-label="RICOCHET mini"></canvas>
+  <div id="rcm-bandeau" aria-live="polite"></div>
+  <p id="rcm-astuce" aria-live="polite"></p>
+
+  <section class="rcm-ecran" id="rcm-titre">
+    <img src="ricochet-media/logo.webp" alt="RICOCHET"/>
+    <p class="rcm-sous" data-t="sous">Le mini-jeu · 100 missions</p>
+    <div class="rcm-boutons">
+      <button type="button" class="rcm-btn" id="rcm-jouer">Jouer</button>
+      <button type="button" class="rcm-btn alt" id="rcm-ouvrir-choix" data-t="missions">Missions</button>
+    </div>
+    <p class="rcm-aide" id="rcm-aide"></p>
+    <div id="rcm-langues"></div>
+  </section>
+
+  <section class="rcm-ecran" id="rcm-choix">
+    <h2 data-t="missions">Missions</h2>
+    <div id="rcm-grille"></div>
+    <button type="button" class="rcm-btn alt" data-menu data-t="menu">Menu</button>
+  </section>
+
+  <section class="rcm-ecran" id="rcm-pause">
+    <h2 data-t="pause">Pause</h2>
+    <div class="rcm-boutons">
+      <button type="button" class="rcm-btn" id="rcm-reprendre" data-t="reprendre">Reprendre</button>
+      <button type="button" class="rcm-btn alt" data-menu data-t="menu">Menu</button>
+    </div>
+  </section>
+
+  <section class="rcm-ecran clair" id="rcm-gagne">
+    <h2></h2><p></p>
+    <div class="rcm-boutons">
+      <button type="button" class="rcm-btn" id="rcm-suivante" data-t="suivante">Mission suivante</button>
+      <button type="button" class="rcm-btn alt" data-menu data-t="menu">Menu</button>
+    </div>
+  </section>
+
+  <section class="rcm-ecran" id="rcm-perdu">
+    <h2 data-t="perdu">Partie terminée</h2><p></p>
+    <div class="rcm-boutons">
+      <button type="button" class="rcm-btn" id="rcm-reprise"></button>
+      <button type="button" class="rcm-btn alt" data-menu data-t="menu">Menu</button>
+    </div>
+  </section>
+
+  <section class="rcm-ecran" id="rcm-victoire">
+    <img src="ricochet-media/logo.webp" alt="RICOCHET"/>
+    <p></p>
+    <button type="button" class="rcm-btn" data-menu data-t="menu">Menu</button>
+  </section>
+</main>
+
+<p class="rcm-tourne" data-t="retourner">Tourne ton téléphone pour voir plus grand</p>
+<footer class="rcm-bas">
+  <div id="rcm-manche" aria-label="Joystick"><b></b></div>
+  <button type="button" id="rcm-mine" aria-label="Mine"><i></i></button>
+</footer>
+
+<script src="ricochet-mini-moteur.js?v=20261229"></script>
+<script src="ricochet-mini-niveaux.js?v=20261229"></script>
+<script src="ricochet-mini-robot.js?v=20261229"></script>
+<script src="ricochet-mini-vue.js?v=20261229"></script>
+<script src="ricochet-mini-son.js?v=20261229"></script>
+<script src="ricochet-mini.js?v=20261229"></script>
+<script>window.goatcounter={path:function(p){return location.host+p}}</script>
+<script data-goatcounter="https://stats.2-29-41-109.sslip.io/count" async src="https://stats.2-29-41-109.sslip.io/count.js"></script>
+</body>
+</html>

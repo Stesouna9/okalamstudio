@@ -249,14 +249,16 @@ canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-
     <!-- Ricochet -->
     <div class="project-block reveal" id="ricochet">
       <div class="project-visual" style="position:relative;overflow:hidden;padding:0;">
-        <video autoplay muted loop playsinline preload="metadata" poster="ricochet-media/boucle.jpg" style="width:100%;height:100%;object-fit:cover;"><source src="ricochet-media/boucle.mp4" type="video/mp4"/></video>
+        <video autoplay muted loop playsinline preload="metadata" poster="ricochet-media/hero.jpg" style="width:100%;height:100%;object-fit:cover;"><source src="ricochet-media/hero_m.mp4" type="video/mp4" media="(max-aspect-ratio: 4/5)"/><source src="ricochet-media/hero.mp4" type="video/mp4"/></video>
+        <script>if(matchMedia('(max-aspect-ratio: 4/5)').matches)document.querySelector('#ricochet video').poster='ricochet-media/hero_m.jpg';</script>
       </div>
       <div class="project-content">
         <div class="project-status" data-i18n="proj_rc_status">En préparation · Bientôt</div>
         <div class="project-head"><img class="project-icon" src="ricochet-media/icone.png" alt=""/><h2 class="project-name">RICOCHET</h2></div>
-        <p class="project-desc" data-i18n="proj_rc_desc">Le jeu de chars où tes obus rebondissent. Détruis, ricoche, survis.</p>
+        <p class="project-desc" data-i18n="proj_rc_desc">Détruis. Ricoche. Survis.</p>
         <div class="project-tags"><span class="ptag">Mac</span><span class="ptag">Windows</span><span class="ptag">Linux</span></div>
-        <a class="proj-more" href="ricochet.html" data-i18n="proj_rc_more">Découvrir RICOCHET →</a>
+        <a class="proj-more" href="ricochet.html" data-i18n="proj_rc_more">Découvrir RICOCHET →</a><br/>
+        <a class="proj-more" href="ricochet-mini.html" data-i18n="proj_rc_play">Jouer au mini-jeu (100 missions) →</a>
       </div>
     </div>
 
@@ -390,7 +392,7 @@ canvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-
     </div>
   </div>
 </footer>
-<script src="shared-i18n.js?v=20261228"></script>
+<script src="shared-i18n.js?v=20261229"></script>
 <script src="shared.js?v=20261005"></script>
 <script>window.goatcounter={path:function(p){return location.host+p}}</script>
 <script data-goatcounter="https://stats.2-29-41-109.sslip.io/count" async src="https://stats.2-29-41-109.sslip.io/count.js"></script>

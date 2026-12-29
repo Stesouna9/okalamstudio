@@ -1,0 +1,96 @@
+/* RICOCHET mini : plein écran, sombre, l'arène au centre */
+*{box-sizing:border-box;margin:0;padding:0;}
+[hidden]{display:none !important;}
+html,body{height:100%;overflow:hidden;background:#0E0B22;color:#F4F2FF;font-family:'Fredoka',system-ui,sans-serif;touch-action:none;-webkit-user-select:none;user-select:none;}
+body{display:flex;flex-direction:column;height:100dvh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background:radial-gradient(1200px 700px at 50% 30%,#1E1842 0%,#0E0B22 70%);}
+button{font-family:inherit;cursor:pointer;}
+.rcm-haut{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;min-height:52px;}
+.rcm-retour{color:#B7B1D6;text-decoration:none;font-weight:600;font-size:.95rem;white-space:nowrap;}
+.rcm-retour:hover{color:#fff;}
+.rcm-etat{display:flex;align-items:center;gap:12px;min-width:0;}
+.rcm-etat strong{font-size:1.05rem;white-space:nowrap;}
+#rcm-ennemis{display:flex;gap:5px;flex-wrap:wrap;}
+#rcm-ennemis i{width:13px;height:11px;border-radius:3px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.3);}
+#rcm-ennemis i.mort{opacity:.18;}
+.rcm-outils{display:flex;align-items:center;gap:6px;}
+.rcm-outils button{width:36px;height:36px;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.07);color:#fff;font-size:1rem;}
+.rcm-outils button.off{opacity:.38;}
+.rcm-vies{display:flex;gap:4px;margin-right:6px;}
+.rcm-vies i{width:16px;height:13px;border-radius:4px;background:#3FA9F5;box-shadow:inset 0 -4px 0 rgba(0,0,0,.28);position:relative;}
+.rcm-vies i::after{content:'';position:absolute;left:5px;top:-4px;width:6px;height:6px;border-radius:50%;background:#8FD0FF;}
+body:not(.en-jeu) .rcm-etat,body:not(.en-jeu) .rcm-vies,body:not(.en-jeu) #rcm-pausebtn,body:not(.en-jeu) #rcm-visee{visibility:hidden;}
+#rcm-scene{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;}
+#rcm-toile{display:block;border-radius:14px;box-shadow:0 30px 80px rgba(0,0,0,.6);cursor:none;touch-action:none;}
+body:not(.en-jeu) #rcm-toile{cursor:default;filter:brightness(.55) saturate(1.1);}
+.rcm-ecran{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:18px;text-align:center;overflow:auto;}
+.rcm-ecran.on{display:flex;animation:entre .35s ease both;}
+.rcm-ecran:not(#rcm-titre):not(#rcm-choix){background:rgba(10,8,26,.62);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);}
+.rcm-ecran.clair{background:rgba(10,8,26,.38) !important;}
+#rcm-choix{background:rgba(10,8,26,.82);justify-content:flex-start;}
+@keyframes entre{from{opacity:0;transform:scale(.97);}to{opacity:1;transform:none;}}
+.rcm-ecran img{width:min(520px,82vw);height:auto;filter:drop-shadow(0 14px 30px rgba(0,0,0,.6));animation:pose .7s cubic-bezier(.2,1.6,.4,1) both;}
+@keyframes pose{from{transform:translateY(-30px) scale(.9);opacity:0;}to{transform:none;opacity:1;}}
+.rcm-sous{font-size:1.15rem;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.8);}
+.rcm-ecran h2{font-size:clamp(1.8rem,5vw,3rem);font-weight:700;text-shadow:0 4px 18px rgba(0,0,0,.7);}
+.rcm-ecran p:empty{display:none;}
+#rcm-gagne h2{color:#FFD166;}
+#rcm-gagne p{color:#4FD6C4;font-weight:600;font-size:1.3rem;}
+.rcm-boutons{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;}
+.rcm-btn{background:#FF8A3D;color:#1B0C00;font-weight:600;font-size:1.1rem;border:none;border-radius:40px;padding:13px 28px;box-shadow:0 5px 0 #B9581B,0 14px 30px rgba(255,138,61,.3);transition:transform .12s,box-shadow .12s;}
+.rcm-btn:hover{transform:translateY(-2px);}
+.rcm-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #B9581B;}
+.rcm-btn.alt{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3);}
+.rcm-aide{max-width:600px;font-size:.86rem;line-height:1.6;color:#CFC9EE;text-shadow:0 2px 10px rgba(0,0,0,.9);}
+#rcm-langues{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;}
+#rcm-langues button{font-size:1.2rem;background:rgba(0,0,0,.35);border:2px solid transparent;border-radius:10px;padding:3px 7px;}
+#rcm-langues button.on{border-color:#56B4F5;}
+#rcm-grille{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px;width:min(640px,100%);}
+#rcm-grille button{aspect-ratio:1;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.09);color:#fff;font-weight:600;font-size:.95rem;}
+#rcm-grille button.boss{border-color:#A879E6;}
+#rcm-grille button.faite{background:#2E8B57;border-color:#4FD68C;}
+#rcm-grille button:disabled{opacity:.25;cursor:default;}
+#rcm-bandeau{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none;opacity:0;}
+#rcm-bandeau strong{font-size:clamp(2.4rem,8vw,5.4rem);font-weight:700;line-height:1;color:#fff;-webkit-text-stroke:2px rgba(20,12,40,.55);text-shadow:0 6px 0 rgba(20,12,40,.55),0 14px 34px rgba(0,0,0,.6);}
+#rcm-bandeau span{margin-top:12px;font-size:1.2rem;font-weight:600;background:rgba(14,11,34,.75);padding:6px 16px;border-radius:30px;}
+#rcm-bandeau.on{opacity:1;}
+#rcm-bandeau.on strong{animation:boum .4s cubic-bezier(.2,1.7,.4,1) both;}
+#rcm-bandeau.go strong{color:#FFD166;}
+#rcm-bandeau.mauvais strong{color:#FF6B6B;}
+@keyframes boum{from{transform:scale(1.7);opacity:0;}to{transform:none;opacity:1;}}
+.rcm-bas{display:none;}
+@media (pointer:coarse){
+  .rcm-bas{display:flex;align-items:center;justify-content:space-between;padding:10px 26px 18px;}
+  body:not(.en-jeu) .rcm-bas{display:none;}
+  #rcm-manche{width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.07);border:2px solid rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;touch-action:none;}
+  #rcm-manche b{width:54px;height:54px;border-radius:50%;background:linear-gradient(180deg,#7CC8FF,#3A84D8);box-shadow:0 8px 18px rgba(0,0,0,.45);pointer-events:none;}
+  #rcm-mine{width:86px;height:86px;border-radius:50%;border:none;background:linear-gradient(180deg,#FF6B5E,#C5281F);box-shadow:0 6px 0 #7E140E,0 14px 30px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;touch-action:none;}
+  #rcm-mine i{width:30px;height:30px;border-radius:50%;background:#2B2730;box-shadow:inset 0 0 0 7px #F6C945;}
+  #rcm-toile{border-radius:8px;cursor:default;}
+}
+@media (pointer:coarse) and (orientation:landscape){
+  .rcm-haut{min-height:40px;padding:4px 12px;}
+  .rcm-outils button{width:30px;height:30px;}
+  .rcm-bas{position:fixed;left:0;right:0;bottom:0;padding:0 max(18px,env(safe-area-inset-right)) 14px max(18px,env(safe-area-inset-left));pointer-events:none;background:none;}
+  .rcm-bas>*{pointer-events:auto;opacity:.78;}
+  #rcm-manche{width:112px;height:112px;}
+}
+@media (max-width:560px){
+  .rcm-haut{flex-wrap:wrap;justify-content:space-between;row-gap:4px;padding:6px 10px;}
+  .rcm-etat{order:3;width:100%;justify-content:center;}
+  body:not(.en-jeu) .rcm-etat{display:none;}
+  #rcm-plein{display:none;}
+  #rcm-grille{grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;}
+  #rcm-grille button{font-size:.8rem;border-radius:8px;}
+  .rcm-btn{font-size:1rem;padding:11px 22px;}
+}
+@media (max-height:520px){
+  .rcm-ecran{gap:8px;justify-content:flex-start;}
+  .rcm-ecran img{width:min(300px,50vw);}
+  .rcm-aide{display:none;}
+}
+.rcm-tourne{display:none;}
+@media (pointer:coarse) and (orientation:portrait){ body.en-jeu .rcm-tourne{display:block;text-align:center;font-size:.72rem;color:#8E87B5;padding:0 12px;} }
+#rcm-astuce{position:absolute;left:50%;bottom:18px;translate:-50% 0;width:max-content;max-width:92%;text-align:center;font-size:.86rem;line-height:1.5;background:rgba(14,11,34,.86);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:9px 16px;opacity:0;pointer-events:none;transition:opacity .4s;}
+#rcm-astuce.on{opacity:1;}
+body:not(.en-jeu) #rcm-astuce{display:none;}

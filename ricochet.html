@@ -2,22 +2,26 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>RICOCHET, le jeu de chars où tes obus rebondissent | OKALAM Studio</title>
-<meta name="description" content="RICOCHET, le nouveau jeu de chars d'OKALAM Studio : tes obus rebondissent. 22 mondes, boss géants, 4 en écran partagé, 10 en réseau. Bientôt sur Mac, Windows et Linux."/>
+<meta name="theme-color" content="#08061A"/>
+<title>RICOCHET — Détruis. Ricoche. Survis. | OKALAM Studio</title>
+<meta name="description" content="RICOCHET, le nouveau jeu de chars d'OKALAM Studio. Détruis. Ricoche. Survis. Bientôt sur Mac, Windows et Linux. Mini-jeu de 100 missions jouable dès maintenant."/>
 <meta property="og:title" content="RICOCHET — Détruis. Ricoche. Survis."/>
-<meta property="og:description" content="Le jeu de chars où tes obus rebondissent. Bientôt sur Mac, Windows et Linux."/>
+<meta property="og:description" content="Le nouveau jeu de chars d'OKALAM Studio. Bientôt."/>
 <meta property="og:type" content="video.other"/>
 <meta property="og:url" content="https://okalamstudio.com/ricochet.html"/>
-<meta property="og:image" content="https://okalamstudio.com/ricochet-media/affiche45_fr.jpg"/>
+<meta property="og:image" content="https://okalamstudio.com/ricochet-media/affiche.jpg"/>
 <meta name="twitter:card" content="summary_large_image"/>
 <link rel="canonical" href="https://okalamstudio.com/ricochet.html"/>
+<link rel="preload" as="image" href="ricochet-media/hero.jpg" media="(min-aspect-ratio: 4/5)"/>
+<link rel="preload" as="image" href="ricochet-media/hero_m.jpg" media="(max-aspect-ratio: 4/5)"/>
 <link rel="icon" href="/favicon.ico" sizes="any"/>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="shared.css?v=20261228"/>
+<link rel="stylesheet" href="shared.css?v=20261229"/>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="ricochet.css?v=20261228"/>
+<link rel="stylesheet" href="ricochet.css?v=20261229"/>
 </head>
 <body class="rc-page">
+<div id="rc-intro" aria-hidden="true"><canvas></canvas></div>
 <nav class="ok-nav">
   <a href="index.html" class="ok-nav-logo"><img src="/brand/okalam-logo.svg" alt="OKALAM Studio" style="height:34px;width:auto;display:block"></a>
   <div class="ok-nav-right">
@@ -56,84 +60,66 @@
     <button class="flag-btn" data-lang="pt" onclick="sharedSetLang('pt')" title="Português">🇵🇹</button>
   </div>
 </nav>
+<canvas id="rc-tirs" aria-hidden="true"></canvas>
 <main class="rc">
 
 <header class="rc-hero">
-  <video class="rc-bg" autoplay muted loop playsinline preload="auto" poster="ricochet-media/boucle.jpg"><source src="ricochet-media/boucle.mp4" type="video/mp4"/></video>
-  <div class="rc-shade"></div>
+  <video class="rc-video" data-src="ricochet-media/hero" poster="ricochet-media/hero.jpg" muted loop playsinline preload="auto"></video>
+  <div class="rc-voile"></div>
   <div class="rc-hero-in">
-    <div class="rc-pill" data-i18n="rc_soon_pill">Nouveau jeu OKALAM Studio · Bientôt</div>
-    <h1><img src="ricochet-media/logo.webp" alt="RICOCHET"/></h1>
-    <p class="rc-tagline" data-i18n="rc_tagline">Détruis. Ricoche. Survis.</p>
-    <p class="rc-lead" data-i18n="rc_lead">Le jeu de chars où tes obus rebondissent. Des arènes à blocs, des boss géants, des mondes à traverser, et ton char à ta façon.</p>
+    <h1 class="rc-titre" aria-label="RICOCHET"><span class="rc-lettre" style="--k:0;left:1.75%;top:3.59%;width:15.25%;height:92.81%"><img src="ricochet-media/lettre0.webp" alt=""/></span><span class="rc-lettre" style="--k:1;left:14.44%;top:0.60%;width:9.20%;height:91.62%"><img src="ricochet-media/lettre1.webp" alt=""/></span><span class="rc-lettre" style="--k:2;left:20.95%;top:5.09%;width:14.38%;height:92.22%"><img src="ricochet-media/lettre2.webp" alt=""/></span><span class="rc-lettre" style="--k:3;left:33.64%;top:6.89%;width:16.41%;height:93.11%"><img src="ricochet-media/lettre3.webp" alt=""/></span><span class="rc-lettre" style="--k:4;left:47.73%;top:2.10%;width:14.38%;height:92.52%"><img src="ricochet-media/lettre4.webp" alt=""/></span><span class="rc-lettre" style="--k:5;left:60.01%;top:0.00%;width:15.77%;height:94.01%"><img src="ricochet-media/lettre5.webp" alt=""/></span><span class="rc-lettre" style="--k:6;left:72.76%;top:6.29%;width:14.20%;height:92.52%"><img src="ricochet-media/lettre6.webp" alt=""/></span><span class="rc-lettre" style="--k:7;left:84.05%;top:5.69%;width:14.20%;height:92.22%"><img src="ricochet-media/lettre7.webp" alt=""/></span></h1>
+    <p class="rc-slogan"><span data-i18n="rc_w1">Détruis.</span> <span data-i18n="rc_w2">Ricoche.</span> <span data-i18n="rc_w3">Survis.</span></p>
     <div class="rc-btns">
-      <a class="rc-btn" href="#bande-annonce">▶ <span data-i18n="rc_cta_watch">Voir la bande-annonce</span></a>
-      <a class="rc-btn alt" href="#ricoche"><span data-i18n="rc_cta_try">Essayer un ricochet</span></a>
+      <button type="button" class="rc-btn" data-film>▶ <span data-i18n="rc_trailer">Bande-annonce</span></button>
+      <a class="rc-btn alt" href="ricochet-mini.html"><span data-i18n="rc_play">Jouer au mini-jeu</span></a>
     </div>
-    <p class="rc-platforms" data-i18n="rc_platforms">Bientôt sur Mac, Windows et Linux</p>
+    <p class="rc-bientot"><b data-i18n="rc_soon">Bientôt</b><span>Mac · Windows · Linux</span></p>
   </div>
+  <a class="rc-descendre" href="#actes" aria-label="↓"><i></i></a>
 </header>
 
-<div class="rc-facts">
-  <div><b>22</b><span data-i18n="rc_f1">mondes</span></div><div><b>220</b><span data-i18n="rc_f2">niveaux</span></div><div><b>10</b><span data-i18n="rc_f3">joueurs en réseau</span></div><div><b>12</b><span data-i18n="rc_f4">langues</span></div>
-</div>
+<section id="actes" class="rc-actes">
+  <article class="rc-acte a1"><video class="rc-video" data-src="ricochet-media/detruis" poster="ricochet-media/detruis.jpg" muted loop playsinline preload="none"></video><div class="rc-voile"></div><h2 class="rc-mot" data-i18n="rc_w1">Détruis.</h2></article>
+  <article class="rc-acte a2"><video class="rc-video" data-src="ricochet-media/ricoche" poster="ricochet-media/ricoche.jpg" muted loop playsinline preload="none"></video><div class="rc-voile"></div><h2 class="rc-mot" data-i18n="rc_w2">Ricoche.</h2></article>
+  <article class="rc-acte a3"><video class="rc-video" data-src="ricochet-media/survis" poster="ricochet-media/survis.jpg" muted loop playsinline preload="none"></video><div class="rc-voile"></div><h2 class="rc-mot" data-i18n="rc_w3">Survis.</h2></article>
+</section>
 
-<section id="bande-annonce" class="rc-sec rc-trailer">
-  <div class="rc-head"><div class="rc-label" data-i18n="rc_tr_label">Bandes-annonces</div><h2 data-i18n="rc_tr_title">Lance le <em>son</em></h2></div>
-  <div class="rc-tabs">
-    <button type="button" class="on" aria-pressed="true" data-film="45" data-i18n="rc_tab_cine">La bande-annonce · 45 s</button>
-    <button type="button" data-film="75" aria-pressed="false" data-i18n="rc_tab_game">Le jeu en images · 1 min 15</button>
+<section class="rc-film-sec" id="bande-annonce">
+  <button type="button" class="rc-affiche" data-film>
+    <img src="ricochet-media/egypte.webp" alt="" loading="lazy" width="2560" height="1440"/>
+    <span class="rc-rond" aria-hidden="true"></span>
+    <span class="rc-affiche-lbl"><span data-i18n="rc_trailer">Bande-annonce</span></span>
+  </button>
+</section>
+
+<section class="rc-images" aria-label="Images">
+  <div class="rc-rangee"><button type="button" class="rc-img" data-n="western" aria-label="RICOCHET"><img src="ricochet-media/western_s.webp" srcset="ricochet-media/western_s.webp 960w, ricochet-media/western.webp 2560w" sizes="(max-width:600px) 72vw, 44vw" alt="" loading="lazy" width="960" height="540"/></button><button type="button" class="rc-img" data-n="pieuvre" aria-label="RICOCHET"><img src="ricochet-media/pieuvre_s.webp" srcset="ricochet-media/pieuvre_s.webp 960w, ricochet-media/pieuvre.webp 2560w" sizes="(max-width:600px) 72vw, 44vw" alt="" loading="lazy" width="960" height="540"/></button><button type="button" class="rc-img" data-n="egypte" aria-label="RICOCHET"><img src="ricochet-media/egypte_s.webp" srcset="ricochet-media/egypte_s.webp 960w, ricochet-media/egypte.webp 2560w" sizes="(max-width:600px) 72vw, 44vw" alt="" loading="lazy" width="960" height="540"/></button><button type="button" class="rc-img" data-n="tortue" aria-label="RICOCHET"><img src="ricochet-media/tortue_s.webp" srcset="ricochet-media/tortue_s.webp 960w, ricochet-media/tortue.webp 2560w" sizes="(max-width:600px) 72vw, 44vw" alt="" loading="lazy" width="960" height="540"/></button><button type="button" class="rc-img" data-n="manoir" aria-label="RICOCHET"><img src="ricochet-media/manoir_s.webp" srcset="ricochet-media/manoir_s.webp 960w, ricochet-media/manoir.webp 2560w" sizes="(max-width:600px) 72vw, 44vw" alt="" loading="lazy" width="960" height="540"/></button><button type="button" class="rc-img" data-n="caramel" aria-label="RICOCHET"><img src="ricochet-media/caramel_s.webp" srcset="ricochet-media/caramel_s.webp 960w, ricochet-media/caramel.webp 2560w" sizes="(max-width:600px) 72vw, 44vw" alt="" loading="lazy" width="960" height="540"/></button><button type="button" class="rc-img" data-n="obus" aria-label="RICOCHET"><img src="ricochet-media/obus_s.webp" srcset="ricochet-media/obus_s.webp 960w, ricochet-media/obus.webp 2560w" sizes="(max-width:600px) 72vw, 44vw" alt="" loading="lazy" width="960" height="540"/></button></div><div class="rc-rangee"><button type="button" class="rc-img" data-n="geant" aria-label="RICOCHET"><img src="ricochet-media/geant_s.webp" srcset="ricochet-media/geant_s.webp 960w, ricochet-media/geant.webp 2560w" sizes="(max-width:600px) 72vw, 44vw" alt="" loading="lazy" width="960" height="540"/></button><button type="button" class="rc-img" data-n="armee" aria-label="RICOCHET"><img src="ricochet-media/armee_s.webp" srcset="ricochet-media/armee_s.webp 960w, ricochet-media/armee.webp 2560w" sizes="(max-width:600px) 72vw, 44vw" alt="" loading="lazy" width="960" height="540"/></button><button type="button" class="rc-img" data-n="couronne" aria-label="RICOCHET"><img src="ricochet-media/couronne_s.webp" srcset="ricochet-media/couronne_s.webp 960w, ricochet-media/couronne.webp 2560w" sizes="(max-width:600px) 72vw, 44vw" alt="" loading="lazy" width="960" height="540"/></button><button type="button" class="rc-img" data-n="cristal" aria-label="RICOCHET"><img src="ricochet-media/cristal_s.webp" srcset="ricochet-media/cristal_s.webp 960w, ricochet-media/cristal.webp 2560w" sizes="(max-width:600px) 72vw, 44vw" alt="" loading="lazy" width="960" height="540"/></button><button type="button" class="rc-img" data-n="bocal" aria-label="RICOCHET"><img src="ricochet-media/bocal_s.webp" srcset="ricochet-media/bocal_s.webp 960w, ricochet-media/bocal.webp 2560w" sizes="(max-width:600px) 72vw, 44vw" alt="" loading="lazy" width="960" height="540"/></button><button type="button" class="rc-img" data-n="fete" aria-label="RICOCHET"><img src="ricochet-media/fete_s.webp" srcset="ricochet-media/fete_s.webp 960w, ricochet-media/fete.webp 2560w" sizes="(max-width:600px) 72vw, 44vw" alt="" loading="lazy" width="960" height="540"/></button><button type="button" class="rc-img" data-n="couronne2" aria-label="RICOCHET"><img src="ricochet-media/couronne2_s.webp" srcset="ricochet-media/couronne2_s.webp 960w, ricochet-media/couronne2.webp 2560w" sizes="(max-width:600px) 72vw, 44vw" alt="" loading="lazy" width="960" height="540"/></button></div>
+</section>
+
+<section class="rc-mini">
+  <div class="rc-mini-txt">
+    <h2 data-i18n="rc_play_title">Joue tout de suite</h2>
+    <p data-i18n="rc_play_sub">Le mini-jeu · 100 missions</p>
+    <a class="rc-btn" href="ricochet-mini.html"><span data-i18n="rc_play_btn">Jouer</span></a>
   </div>
-  <div class="rc-screen"><video id="rc-film" controls playsinline preload="none" poster="ricochet-media/affiche45_fr.jpg" src="ricochet-media/bande45_fr.mp4"></video></div>
+  <a class="rc-borne" href="ricochet-mini.html" aria-label="RICOCHET mini"><span class="rc-ecran"><canvas id="rc-demo"></canvas></span></a>
 </section>
 
-<section id="ricoche" class="rc-sec rc-try">
-  <div class="rc-try-txt">
-    <div class="rc-label" data-i18n="rc_try_label">Le principe</div><h2 data-i18n="rc_try_title">Tes obus <em>ricochent</em></h2><p data-i18n="rc_try_p">Vise, tire, et sers-toi des murs : un obus qui rebondit atteint ce que tu ne vois pas. Attention, il peut aussi te revenir dessus.</p>
-    <p class="rc-hint" data-i18n="rc_try_hint">Clique ou touche l'arène pour tirer</p>
-    <p class="rc-msg" id="rc-msg" aria-live="polite"></p>
-    <button type="button" class="rc-btn alt" id="rc-reset" data-i18n="rc_try_reset">Nouvelle manche</button>
+<section class="rc-fin">
+  <video class="rc-video" data-src="ricochet-media/fin" poster="ricochet-media/fin.jpg" muted loop playsinline preload="none"></video>
+  <div class="rc-voile"></div>
+  <div class="rc-fin-in">
+    <img src="ricochet-media/logo.webp" alt="RICOCHET" loading="lazy"/>
+    <p class="rc-enorme" data-i18n="rc_soon">Bientôt</p>
+    <p class="rc-plateformes">Mac · Windows · Linux</p>
+    <a class="rc-btn alt" href="contact.html"><span data-i18n="rc_contact">Nous écrire</span></a>
   </div>
-  <canvas id="rc-arena" width="720" height="520" aria-label="RICOCHET"></canvas>
 </section>
-
-<section class="rc-sec rc-feat">
-  <div><div class="rc-label" data-i18n="rc_cam_label">Sept points de vue</div><h2 data-i18n="rc_cam_title">Vue de dessus, 3D ou <em>dans le char</em></h2><p data-i18n="rc_cam_p">Change de point de vue : toute l'arène d'un coup d'œil, une caméra en relief, derrière ton char ou à son bord, avec viseur et mini-carte.</p></div>
-  <div class="rc-shots "><img data-shot="cam" data-i18n-alt="rc_a_cam" src="ricochet-media/cam_fr.jpg" alt="Vue depuis le char" loading="lazy" width="1280" height="720"/></div>
-</section>
-<section class="rc-sec rc-feat inv">
-  <div><div class="rc-label" data-i18n="rc_slow_label">Le beau geste</div><h2 data-i18n="rc_slow_title">Le ralenti du <em>dernier tir</em></h2><p data-i18n="rc_slow_p">Quand le dernier adversaire tombe, on revoit le coup au ralenti : vue cinéma, coin télé ou caméra accrochée à l'obus.</p></div>
-  <div class="rc-shots "><img data-shot="ralenti" data-i18n-alt="rc_a_ralenti" src="ricochet-media/ralenti_fr.jpg" alt="Ralenti sur le dernier tir" loading="lazy" width="1280" height="720"/></div>
-</section>
-<section class="rc-sec rc-feat">
-  <div><div class="rc-label" data-i18n="rc_boss_label">Boss géants</div><h2 data-i18n="rc_boss_title">Au bout du monde, <em>un monstre</em></h2><p data-i18n="rc_boss_p">Crabe géant, gardien des abysses, grand maître des échecs… Chaque boss a sa manière d'attaquer. Observe, esquive, ricoche.</p></div>
-  <div class="rc-shots trio"><img data-shot="boss" data-i18n-alt="rc_a_boss" src="ricochet-media/boss_fr.jpg" alt="Le gardien des abysses" loading="lazy" width="1280" height="720"/><img data-shot="crabe" data-i18n-alt="rc_a_crabe" src="ricochet-media/crabe_fr.jpg" alt="Le crabe géant" loading="lazy" width="1280" height="720"/><img data-shot="echecs" data-i18n-alt="rc_a_echecs" src="ricochet-media/echecs_fr.jpg" alt="Le grand maître des échecs" loading="lazy" width="1280" height="720"/></div>
-</section>
-<section class="rc-sec rc-feat inv">
-  <div><div class="rc-label" data-i18n="rc_tank_label">Mon char</div><h2 data-i18n="rc_tank_title">Ton char, <em>à ton goût</em></h2><p data-i18n="rc_tank_p">48 couleurs, 15 tourelles, carrosseries, canons, motifs, obus, traînées et chapeaux. Et même ta pierre tombale, pour partir avec style.</p></div>
-  <div class="rc-shots "><img data-shot="char" data-i18n-alt="rc_a_char" src="ricochet-media/char_fr.jpg" alt="Personnalisation du char" loading="lazy" width="1280" height="720"/><img data-shot="tombe" data-i18n-alt="rc_a_tombe" src="ricochet-media/tombe_fr.jpg" alt="Choix de la tourelle" loading="lazy" width="1280" height="720"/></div>
-</section>
-<section class="rc-sec rc-feat">
-  <div><div class="rc-label" data-i18n="rc_multi_label">À plusieurs</div><h2 data-i18n="rc_multi_title">4 sur le canapé, <em>10 en réseau</em></h2><p data-i18n="rc_multi_p">Jusqu'à 4 joueurs en écran partagé sur le même ordinateur, et jusqu'à 10 en ligne. Tous ensemble contre les chars ennemis, ou les uns contre les autres.</p></div>
-  <div class="rc-shots "><img data-shot="split" data-i18n-alt="rc_a_split" src="ricochet-media/split_fr.jpg" alt="Écran partagé à quatre" loading="lazy" width="1280" height="720"/><img data-shot="reseau" data-i18n-alt="rc_a_reseau" src="ricochet-media/reseau_fr.jpg" alt="Partie à dix en réseau" loading="lazy" width="1280" height="720"/></div>
-</section>
-
-
-<section id="mondes" class="rc-sec rc-worlds">
-  <div class="rc-head"><div class="rc-label" data-i18n="rc_worlds_label">Le voyage</div><h2 data-i18n="rc_worlds_title">22 mondes, <em>220 niveaux</em></h2><p data-i18n="rc_worlds_p">Clique sur une carte pour l'agrandir. Chaque monde a son décor et sa musique.</p></div>
-  <div class="rc-grid"><button type="button" class="rc-world" data-m="01"><img src="ricochet-media/m01_s.webp" alt="" loading="lazy" width="560" height="315"/><span><small>1</small><span data-i18n="rc_w01">La Plage</span></span></button><button type="button" class="rc-world" data-m="02"><img src="ricochet-media/m02_s.webp" alt="" loading="lazy" width="560" height="315"/><span><small>2</small><span data-i18n="rc_w02">La Forêt enchantée</span></span></button><button type="button" class="rc-world" data-m="03"><img src="ricochet-media/m03_s.webp" alt="" loading="lazy" width="560" height="315"/><span><small>3</small><span data-i18n="rc_w03">La Préhistoire</span></span></button><button type="button" class="rc-world" data-m="04"><img src="ricochet-media/m04_s.webp" alt="" loading="lazy" width="560" height="315"/><span><small>4</small><span data-i18n="rc_w04">L'Égypte</span></span></button><button type="button" class="rc-world" data-m="05"><img src="ricochet-media/m05_s.webp" alt="" loading="lazy" width="560" height="315"/><span><small>5</small><span data-i18n="rc_w05">Le Temple aztèque</span></span></button><button type="button" class="rc-world" data-m="06"><img src="ricochet-media/m06_s.webp" alt="" loading="lazy" width="560" height="315"/><span><small>6</small><span data-i18n="rc_w06">Le Château fort</span></span></button><button type="button" class="rc-world" data-m="07"><img src="ricochet-media/m07_s.webp" alt="" loading="lazy" width="560" height="315"/><span><small>7</small><span data-i18n="rc_w07">Le Bateau pirate</span></span></button><button type="button" class="rc-world" data-m="08"><img src="ricochet-media/m08_s.webp" alt="" loading="lazy" width="560" height="315"/><span><small>8</small><span data-i18n="rc_w08">La Banquise</span></span></button><button type="button" class="rc-world" data-m="09"><img src="ricochet-media/m09_s.webp" alt="" loading="lazy" width="560" height="315"/><span><small>9</small><span data-i18n="rc_w09">L'Usine</span></span></button><button type="button" class="rc-world" data-m="10"><img src="ricochet-media/m10_s.webp" alt="" loading="lazy" width="560" height="315"/><span><small>10</small><span data-i18n="rc_w10">La Ville néon</span></span></button><button type="button" class="rc-world" data-m="11"><img src="ricochet-media/m11_s.webp" alt="" loading="lazy" width="560" height="315"/><span><small>11</small><span data-i18n="rc_w11">La Station spatiale</span></span></button><button type="button" class="rc-world" data-m="12"><img src="ricochet-media/m12_s.webp" alt="" loading="lazy" width="560" height="315"/><span><small>12</small><span data-i18n="rc_w12">Le Pays des bonbons</span></span></button><button type="button" class="rc-world" data-m="13"><img src="ricochet-media/m13_s.webp" alt="" loading="lazy" width="560" height="315"/><span><small>13</small><span data-i18n="rc_w13">La Fête foraine</span></span></button><button type="button" class="rc-world" data-m="14"><img src="ricochet-media/m14_s.webp" alt="" loading="lazy" width="560" height="315"/><span><small>14</small><span data-i18n="rc_w14">Le Far West</span></span></button><button type="button" class="rc-world" data-m="15"><img src="ricochet-media/m15_s.webp" alt="" loading="lazy" width="560" height="315"/><span><small>15</small><span data-i18n="rc_w15">Le Manoir hanté</span></span></button><button type="button" class="rc-world" data-m="16"><img src="ricochet-media/m16_s.webp" alt="" loading="lazy" width="560" height="315"/><span><small>16</small><span data-i18n="rc_w16">Les Abysses</span></span></button><button type="button" class="rc-world" data-m="17"><img src="ricochet-media/m17_s.webp" alt="" loading="lazy" width="560" height="315"/><span><small>17</small><span data-i18n="rc_w17">La Chambre aux jouets</span></span></button><button type="button" class="rc-world" data-m="18"><img src="ricochet-media/m18_s.webp" alt="" loading="lazy" width="560" height="315"/><span><small>18</small><span data-i18n="rc_w18">Le Labyrinthe de Cristal</span></span></button><button type="button" class="rc-world" data-m="19"><img src="ricochet-media/m19_s.webp" alt="" loading="lazy" width="560" height="315"/><span><small>19</small><span data-i18n="rc_w19">Le Flipper géant</span></span></button><button type="button" class="rc-world" data-m="20"><img src="ricochet-media/m20_s.webp" alt="" loading="lazy" width="560" height="315"/><span><small>20</small><span data-i18n="rc_w20">Échec et Ricochet</span></span></button><button type="button" class="rc-world" data-m="21"><img src="ricochet-media/m21_s.webp" alt="" loading="lazy" width="560" height="315"/><span><small>21</small><span data-i18n="rc_w21">La Jungle</span></span></button><button type="button" class="rc-world" data-m="22"><img src="ricochet-media/m22_s.webp" alt="" loading="lazy" width="560" height="315"/><span><small>22</small><span data-i18n="rc_w22">Metal Ricochet</span></span></button></div>
-</section>
-
-<section class="rc-sec rc-end">
-  <img src="ricochet-media/logo.webp" alt="RICOCHET" loading="lazy"/>
-  <h2 data-i18n="rc_end_title">RICOCHET arrive <em>bientôt</em></h2><p data-i18n="rc_end_p">Pas encore de date. On vous prévient ici dès qu'elle est fixée.</p>
-  <a class="rc-btn" href="contact.html"><span data-i18n="rc_end_cta">Nous écrire</span></a>
-  <p class="rc-platforms" data-i18n="rc_platforms">Bientôt sur Mac, Windows et Linux</p>
-  <p class="rc-credits" data-i18n="rc_credits">Décors : KayKit et Quaternius (licence CC0). Police Fredoka (licence OFL).</p>
-</section>
-
-<dialog id="rc-zoom"><img alt=""/><p></p><button type="button" data-i18n="rc_close">Fermer</button></dialog>
+<p class="rc-credits" data-i18n="rc_credits">Décors : KayKit et Quaternius (licence CC0). Police Fredoka (licence OFL).</p>
 </main>
+
+<dialog id="rc-cine" class="rc-dlg"><video controls playsinline preload="none"></video><button type="button" class="rc-fermer" aria-label="×">×</button></dialog>
+<dialog id="rc-zoom" class="rc-dlg"><img alt="RICOCHET"/><button type="button" class="rc-fermer" aria-label="×">×</button></dialog>
 <footer class="ok-footer">
   <div class="ok-footer-inner">
     <div>
@@ -166,8 +152,12 @@
 </footer>
 <script>window.goatcounter={path:function(p){return location.host+p}}</script>
 <script data-goatcounter="https://stats.2-29-41-109.sslip.io/count" async src="https://stats.2-29-41-109.sslip.io/count.js"></script>
-<script src="shared-i18n.js?v=20261228"></script>
-<script src="shared.js?v=20261228"></script>
-<script src="ricochet.js?v=20261228"></script>
+<script src="shared-i18n.js?v=20261229"></script>
+<script src="shared.js?v=20261229"></script>
+<script src="ricochet-mini-moteur.js?v=20261229"></script>
+<script src="ricochet-mini-niveaux.js?v=20261229"></script>
+<script src="ricochet-mini-robot.js?v=20261229"></script>
+<script src="ricochet-mini-vue.js?v=20261229"></script>
+<script src="ricochet.js?v=20261229"></script>
 </body>
 </html>

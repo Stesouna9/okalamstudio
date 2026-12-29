@@ -318,16 +318,19 @@ footer{border-top:1px solid var(--border2);padding:56px 48px;position:relative;z
 
 /* ── RICOCHET À LA UNE ── */
 .rcx{position:relative;z-index:1;max-width:1180px;margin:0 auto 70px;padding:0 24px;}
-.rcx-card{position:relative;display:flex;align-items:flex-end;justify-content:center;min-height:620px;border-radius:30px;overflow:hidden;text-decoration:none;color:#fff;border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 90px rgba(0,0,0,.55);transition:transform .3s,opacity .8s;}
+.rcx-card{position:relative;display:flex;align-items:flex-end;justify-content:center;min-height:640px;border-radius:30px;overflow:hidden;color:#fff;border:1px solid rgba(255,255,255,.14);box-shadow:0 40px 90px rgba(0,0,0,.55);}
 .rcx-card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
-.rcx-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,11,34,.05) 30%,rgba(14,11,34,.92) 78%);}
+.rcx-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,6,26,0) 35%,rgba(8,6,26,.9) 82%);}
 .rcx-body{position:relative;text-align:center;padding:0 24px 40px;max-width:720px;}
+.rcx-logo{display:block;transition:transform .3s;}.rcx-logo:hover{transform:scale(1.03);}
 .rcx-body img{width:min(560px,80vw);height:auto;display:block;margin:10px auto 14px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.6));}
 .rcx-kicker{display:inline-block;background:#FFD166;color:#241A00;font-family:'Space Mono',monospace;font-weight:700;font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;padding:7px 14px;border-radius:40px;}
-.rcx-body p{color:#E6E2FA;line-height:1.6;margin-bottom:18px;}
-.rcx-cta{display:inline-block;background:#FF8A3D;color:#1B0C00;font-family:'Syne',sans-serif;font-weight:800;border-radius:40px;padding:13px 26px;}
-.rcx-card:hover{transform:translateY(-4px);}
-@media(max-width:640px){.rcx{padding:0 14px;}.rcx-card{min-height:560px;border-radius:22px;}}
+.rcx-body p{color:#E6E2FA;line-height:1.6;margin-bottom:20px;}
+.rcx-btns{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;}
+.rcx-cta{display:inline-block;background:#FF8A3D;color:#1B0C00;font-family:'Syne',sans-serif;font-weight:800;border-radius:40px;padding:13px 26px;text-decoration:none;transition:transform .2s;}
+.rcx-cta:hover{transform:translateY(-2px);}
+.rcx-cta.alt{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);}
+@media(max-width:640px){.rcx{padding:0 14px;}.rcx-card{min-height:600px;border-radius:22px;}}
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any"/>
 <link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -407,16 +410,17 @@ footer{border-top:1px solid var(--border2);padding:56px 48px;position:relative;z
 
 <!-- RICOCHET À LA UNE -->
 <section class="rcx" id="ricochet">
-  <a class="rcx-card reveal" href="ricochet.html">
-    <video autoplay muted loop playsinline preload="metadata" poster="ricochet-media/boucle.jpg"><source src="ricochet-media/boucle.mp4" type="video/mp4"/></video>
+  <div class="rcx-card reveal">
+    <video autoplay muted loop playsinline preload="metadata" poster="ricochet-media/hero.jpg"><source src="ricochet-media/hero_m.mp4" type="video/mp4" media="(max-aspect-ratio: 4/5)"/><source src="ricochet-media/hero.mp4" type="video/mp4"/></video>
+    <script>if(matchMedia('(max-aspect-ratio: 4/5)').matches)document.querySelector('#ricochet video').poster='ricochet-media/hero_m.jpg';</script>
     <div class="rcx-shade"></div>
     <div class="rcx-body">
       <div class="rcx-kicker" data-i18n="home_rc_kicker">Le nouveau jeu du studio · Bientôt</div>
-      <img src="ricochet-media/logo.webp" alt="RICOCHET"/>
-      <p data-i18n="home_rc_desc">Le jeu de chars où tes obus rebondissent : 22 mondes, des boss géants, jusqu'à 4 sur le même écran et 10 en réseau. Mac, Windows et Linux.</p>
-      <span class="rcx-cta" data-i18n="home_rc_cta">Découvrir RICOCHET →</span>
+      <a href="ricochet.html" class="rcx-logo"><img src="ricochet-media/logo.webp" alt="RICOCHET"/></a>
+      <p data-i18n="home_rc_desc">Détruis. Ricoche. Survis. Des chars, des obus qui rebondissent, et tout vole en éclats. Bientôt sur Mac, Windows et Linux.</p>
+      <div class="rcx-btns"><a class="rcx-cta" href="ricochet.html" data-i18n="home_rc_cta">Découvrir RICOCHET →</a><a class="rcx-cta alt" href="ricochet-mini.html" data-i18n="home_rc_play">Jouer au mini-jeu</a></div>
     </div>
-  </a>
+  </div>
 </section>
 
 <!-- CHIFFRES -->
@@ -622,7 +626,7 @@ footer{border-top:1px solid var(--border2);padding:56px 48px;position:relative;z
   </div>
 </footer>
 
-<script src="shared-i18n.js?v=20261228"></script>
+<script src="shared-i18n.js?v=20261229"></script>
 <script>
 // ── TRANSLATIONS ─────────────────────────────────────────────────
 const T={
