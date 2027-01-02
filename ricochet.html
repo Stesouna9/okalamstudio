@@ -4,9 +4,9 @@
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <meta name="theme-color" content="#08061A"/>
 <title>SUPER RICOCHET — Détruis. Ricoche. Survis. | OKALAM Studio</title>
-<meta name="description" content="SUPER RICOCHET, le nouveau jeu de chars d'OKALAM Studio. Détruis. Ricoche. Survis. Bientôt sur Mac, Windows et Linux. Mini-jeu de 100 missions jouable dès maintenant."/>
+<meta name="description" content="SUPER RICOCHET, le jeu de chars d'OKALAM Studio où les obus rebondissent. En vente sur itch.io (2,99 €) pour Mac, Windows et Linux. Mini-jeu de 100 missions dans le navigateur."/>
 <meta property="og:title" content="SUPER RICOCHET — Détruis. Ricoche. Survis."/>
-<meta property="og:description" content="Le nouveau jeu de chars d'OKALAM Studio. Bientôt."/>
+<meta property="og:description" content="Le jeu de chars d'OKALAM Studio, disponible sur itch.io."/>
 <meta property="og:type" content="video.other"/>
 <meta property="og:url" content="https://okalamstudio.com/ricochet.html"/>
 <meta property="og:image" content="https://okalamstudio.com/ricochet-media/affiche.jpg"/>
@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="shared.css?v=20261229f"/>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="ricochet.css?v=20261229h"/>
+<link rel="stylesheet" href="ricochet.css?v=20270102a"/>
 </head>
 <body class="rc-page">
 <div id="rc-intro" aria-hidden="true"><canvas></canvas></div>
@@ -70,10 +70,11 @@
     <h1 class="rc-titre" aria-label="SUPER RICOCHET"><span class="rc-super"><img src="ricochet-media/super.webp" alt=""/></span><span class="rc-lettre" style="--k:0;left:1.75%;top:3.59%;width:15.25%;height:92.81%"><img src="ricochet-media/lettre0.webp" alt=""/></span><span class="rc-lettre" style="--k:1;left:14.44%;top:0.60%;width:9.20%;height:91.62%"><img src="ricochet-media/lettre1.webp" alt=""/></span><span class="rc-lettre" style="--k:2;left:20.95%;top:5.09%;width:14.38%;height:92.22%"><img src="ricochet-media/lettre2.webp" alt=""/></span><span class="rc-lettre" style="--k:3;left:32.01%;top:-6.29%;width:19.67%;height:108.08%;z-index:1"><img src="ricochet-media/lettre3.webp?v=char" alt=""/></span><span class="rc-lettre" style="--k:4;left:47.73%;top:2.10%;width:14.38%;height:92.52%"><img src="ricochet-media/lettre4.webp" alt=""/></span><span class="rc-lettre" style="--k:5;left:60.01%;top:0.00%;width:15.77%;height:94.01%"><img src="ricochet-media/lettre5.webp" alt=""/></span><span class="rc-lettre" style="--k:6;left:72.76%;top:6.29%;width:14.20%;height:92.52%"><img src="ricochet-media/lettre6.webp" alt=""/></span><span class="rc-lettre" style="--k:7;left:84.05%;top:5.69%;width:14.20%;height:92.22%"><img src="ricochet-media/lettre7.webp" alt=""/></span></h1>
     <p class="rc-slogan"><span data-i18n="rc_w1">Détruis.</span> <span data-i18n="rc_w2">Ricoche.</span> <span data-i18n="rc_w3">Survis.</span></p>
     <div class="rc-btns">
-      <button type="button" class="rc-btn" data-film>▶ <span data-i18n="rc_trailer">Bande-annonce</span></button>
+      <a class="rc-btn" href="https://okalamstudio.itch.io/super-ricochet" target="_blank" rel="noopener"><span data-i18n="rc_buy">Acheter sur itch.io · 2,99 €</span></a>
+      <button type="button" class="rc-btn alt" data-film>▶ <span data-i18n="rc_trailer">Bande-annonce</span></button>
       <a class="rc-btn alt" href="ricochet-mini.html"><span data-i18n="rc_play">Jouer à Petit Ricochet</span></a>
     </div>
-    <p class="rc-bientot"><b data-i18n="rc_soon">Bientôt</b><span>Mac · Windows · Linux</span></p>
+    <p class="rc-bientot"><b data-i18n="rc_avail">Sur Mac, Windows et Linux</b><span data-i18n="rc_next">Bientôt dans la liste de souhaits Steam · iOS et Android prévus</span></p>
   </div>
   <a class="rc-descendre" href="#actes" aria-label="↓"><i></i></a>
 </header>
@@ -90,6 +91,18 @@
     <span class="rc-rond" aria-hidden="true"></span>
     <span class="rc-affiche-lbl"><span data-i18n="rc_trailer">Bande-annonce</span> · YouTube</span>
   </button>
+</section>
+
+<section class="rc-news" id="nouveautes">
+  <h2 data-i18n="rc_news">Nouveautés</h2>
+  <ul>
+    <li><b data-i18n="rc_n1t">La Marée</b><span data-i18n="rc_n1">Jusqu’à 100 chars fuient l’eau, la lave ou l’acide. Seul, entre copains ou en course publique.</span></li>
+    <li><b data-i18n="rc_n2t">Miné</b><span data-i18n="rc_n2">Le monde 23, tout en cubes, et le Grand Mineur, un boss à affronter sur trois plateaux.</span></li>
+    <li><b data-i18n="rc_n3t">Jouer à plusieurs</b><span data-i18n="rc_n3">Jusqu’à 10 en ligne, en public ou en privé avec ton code, ou de 2 à 4 sur le même écran.</span></li>
+    <li><b data-i18n="rc_n4t">Caisse checkpoint</b><span data-i18n="rc_n4">Casse la caisse « C » : si tu perds toutes tes vies, tu repars de là.</span></li>
+    <li><b data-i18n="rc_n5t">Vies infinies</b><span data-i18n="rc_n5">Une option dans les réglages, pour jouer tranquillement avec les enfants.</span></li>
+  </ul>
+  <a class="rc-btn" href="https://okalamstudio.itch.io/super-ricochet" target="_blank" rel="noopener"><span data-i18n="rc_buy">Acheter sur itch.io · 2,99 €</span></a>
 </section>
 
 <section class="rc-images" aria-label="Images">
@@ -110,9 +123,12 @@
   <div class="rc-voile"></div>
   <div class="rc-fin-in">
     <img src="ricochet-media/logo_super.webp" alt="SUPER RICOCHET" loading="lazy"/>
-    <p class="rc-enorme" data-i18n="rc_soon">Bientôt</p>
+    <p class="rc-enorme" data-i18n="rc_now">Disponible</p>
     <p class="rc-plateformes">Mac · Windows · Linux</p>
-    <a class="rc-btn alt" href="contact.html"><span data-i18n="rc_contact">Nous écrire</span></a>
+    <div class="rc-btns"><a class="rc-btn" href="https://okalamstudio.itch.io/super-ricochet" target="_blank" rel="noopener"><span data-i18n="rc_buy">Acheter sur itch.io · 2,99 €</span></a><a class="rc-btn alt" href="contact.html"><span data-i18n="rc_contact">Nous écrire</span></a></div>
+    <p class="rc-bientot"><span data-i18n="rc_next">Bientôt dans la liste de souhaits Steam · iOS et Android prévus</span></p>
+    <p class="rc-suivre" data-i18n="rc_follow">Suis-nous</p>
+    <div class="rc-reseaux"><a class="rc-btn alt" href="https://discord.gg/8v6f5hrzCW" target="_blank" rel="noopener">Discord</a><a class="rc-btn alt" href="https://www.youtube.com/@OkalamStudio" target="_blank" rel="noopener">YouTube</a><a class="rc-btn alt" href="https://www.twitch.tv/okalamstudio" target="_blank" rel="noopener">Twitch</a><a class="rc-btn alt" href="https://www.instagram.com/okalamstudio.com" target="_blank" rel="noopener">Instagram</a></div>
   </div>
 </section>
 <p class="rc-credits" data-i18n="rc_credits">Décors : KayKit et Quaternius (licence CC0). Police Fredoka (licence OFL).</p>
@@ -144,6 +160,8 @@
     <span class="ok-footer-copy" data-i18n="footer_copy">© 2026 OKALAM Studio. Tous droits réservés.</span>
     <div class="ok-social-links">
       <a href="https://www.twitch.tv/okalamstudio" target="_blank" rel="noopener" class="ok-social" title="Twitch" aria-label="Twitch"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true" style="vertical-align:middle"><path d="M4 2 3 6v13h5v3h3l3-3h4l4-4V2H4zm16 12-3 3h-5l-3 3v-3H5V4h15v10zm-4-7h-2v5h2V7zm-5 0H9v5h2V7z"/></svg></a>
+      <a href="https://discord.gg/8v6f5hrzCW" target="_blank" rel="noopener" class="ok-social" title="Discord" aria-label="Discord"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true" style="vertical-align:middle"><path fill-rule="evenodd" d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm4.5 5a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2zm7 0a1.6 1.6 0 1 0 0 3.2 1.6 1.6 0 0 0 0-3.2z"/></svg></a>
+      <a href="https://www.youtube.com/@OkalamStudio" target="_blank" rel="noopener" class="ok-social" title="YouTube" aria-label="YouTube"><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true" style="vertical-align:middle"><path fill-rule="evenodd" d="M5 5h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zm5 4v6l5-3z"/></svg></a>
       <a href="https://www.instagram.com/okalamstudio.com" target="_blank" class="ok-social" title="Instagram">📷</a>
       <a href="https://github.com/Stesouna9" target="_blank" class="ok-social">⌥</a>
       <a href="mailto:support@okalamstudio.com" class="ok-social">✉</a>
@@ -152,12 +170,12 @@
 </footer>
 <script>window.goatcounter={path:function(p){return location.host+p}}</script>
 <script data-goatcounter="https://stats.2-29-41-109.sslip.io/count" async src="https://stats.2-29-41-109.sslip.io/count.js"></script>
-<script src="shared-i18n.js?v=20261229g"></script>
+<script src="shared-i18n.js?v=20270102a"></script>
 <script src="shared.js?v=20261229"></script>
 <script src="ricochet-mini-moteur.js?v=20261229"></script>
 <script src="ricochet-mini-niveaux.js?v=20261229"></script>
 <script src="ricochet-mini-robot.js?v=20261229"></script>
 <script src="ricochet-mini-vue.js?v=20261229"></script>
-<script src="ricochet.js?v=20261229h"></script>
+<script src="ricochet.js?v=20270102a"></script>
 </body>
 </html>

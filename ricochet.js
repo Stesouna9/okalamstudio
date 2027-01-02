@@ -7,7 +7,7 @@ const debout=matchMedia('(max-aspect-ratio: 4/5)').matches;
 
 /* boucles vidéo : la version verticale sur téléphone, chargées et jouées seulement à l'écran */
 const videos=$$('video.rc-video');
-for(const v of videos){ const base=v.dataset.src+(debout?'_m':''); v.poster=base+'.jpg'; v.dataset.mp4=base+'.mp4'; v.muted=true; v.defaultMuted=true; }
+for(const v of videos){ const base=v.dataset.src+(debout?'_m':''); v.poster=base+'.jpg'; v.dataset.mp4=base+'.mp4'+(v.dataset.src.endsWith('hero')?'?v=0102':''); v.muted=true; v.defaultMuted=true; }
 const charger=v=>{ if(!v.src){ v.src=v.dataset.mp4; } };
 const vo=new IntersectionObserver(es=>es.forEach(e=>{
   const v=e.target;
@@ -91,7 +91,7 @@ if(section) section.addEventListener('focusin',e=>{ const b=e.target.closest('.r
 addEventListener('scroll',prevoir,{passive:true}); addEventListener('resize',prevoir); prevoir();
 
 /* ── la bande-annonce : YouTube, chargé seulement au clic (rien n'est envoyé à Google avant) ── */
-const FILMS={fr:'GNIaQD9WyV0',en:'zxuHCO4Ygq0'};
+const FILMS={fr:'x7_OUl5BNJc',en:'hJEDT9jf4LU'};
 let langue='fr';
 const vf=()=>langue==='fr'?'fr':'en';
 const salle=$('#bande-annonce'), affiche=salle.querySelector('.rc-affiche');
